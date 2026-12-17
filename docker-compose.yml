@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: bhpiscinas
+      POSTGRES_USER: bhpiscinas
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-troque-esta-senha}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://bhpiscinas:${PG_PASSWORD:-troque-esta-senha}@db:5432/bhpiscinas
+    ports:
+      - "3010:3010"
+    depends_on: [db]
+volumes:
+  pgdata:

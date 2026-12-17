@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento online · BH Piscinas e Spa</title>
+<meta name="theme-color" content="#0a5f8a">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="brand">
+      <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" opacity=".15"/><path d="M8 36c6-5 10-5 16 0s10 5 16 0 10-5 16 0v12a24 24 0 0 1-48 0z" fill="#29c4e8"/><path d="M8 44c6-5 10-5 16 0s10 5 16 0 10-5 16 0" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="44" cy="20" r="6" fill="#ffd166"/></svg>
+      <div><small id="slogan">Piscinas · Spas · Hidromassagem</small><strong id="empresaNome">BH Piscinas e Spa</strong></div>
+    </div>
+    <h1>Monte seu orçamento <span>em minutos</span></h1>
+    <p id="saudacao">Escolha os produtos, veja o preço na hora em todas as formas de pagamento e receba o orçamento no seu WhatsApp.</p>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section>
+    <div class="toolbar">
+      <input id="busca" type="search" placeholder="Buscar produto (ex.: spa 5 lugares, motobomba 1/2, vinil)" autocomplete="off">
+    </div>
+    <nav id="grupos" class="chips" aria-label="Categorias"></nav>
+    <div id="lista"></div>
+  </section>
+
+  <aside class="cart" id="cart">
+    <h2>Seu orçamento <span id="cartCount" class="badge">0</span></h2>
+    <div id="cartItens" class="cart-itens"><p class="vazio">Nenhum item ainda. Toque em <b>Adicionar</b> nos produtos.</p></div>
+    <div id="freteBox" class="frete" hidden>
+      <label>Distância até a entrega (km) <small>frete Fibrapool: R$ 4,50/km, mínimo R$ 500</small>
+        <input id="freteKm" type="number" min="0" step="1" placeholder="não sei — o vendedor confirma"></label>
+    </div>
+    <div id="totais" class="totais"></div>
+    <form id="form" class="form" hidden>
+      <div id="dadosCliente">
+        <label>Seu nome<input id="nome" maxlength="80" autocomplete="name"></label>
+        <label>WhatsApp com DDD<input id="telefone" inputmode="tel" placeholder="(31) 9 9999-9999" autocomplete="tel"></label>
+      </div>
+      <label>Cidade / bairro de entrega<input id="cidade" maxlength="80"></label>
+      <label>Observação<textarea id="obs" rows="2" maxlength="500" placeholder="Ex.: quero instalação, medidas do espaço…"></textarea></label>
+      <button type="submit" class="btn primary" id="enviar">Receber orçamento no WhatsApp</button>
+      <p class="fine">O preço final é confirmado pelo vendedor (estoque, frete e condições).</p>
+    </form>
+  </aside>
+</main>
+
+<button id="cartFab" class="fab" aria-label="Ver orçamento">🛒 <span id="fabTotal">R$ 0,00</span></button>
+
+<div id="ok" class="modal" hidden>
+  <div class="modal-in">
+    <div class="ok-ico">✓</div>
+    <h3>Orçamento enviado!</h3>
+    <p id="okMsg"></p>
+    <a id="okLink" class="btn primary" target="_blank" rel="noopener">Ver / baixar orçamento</a>
+    <a id="okWa" class="btn ghost" target="_blank" rel="noopener" hidden>Falar com um vendedor</a>
+    <button class="btn ghost" onclick="location.href=location.pathname">Fazer outro orçamento</button>
+  </div>
+</div>
+
+<script src="/js/motor.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de orçamentos · BH Piscinas e Spa</title>
+<link rel="stylesheet" href="/assets/app.css">
+<style>
+ .pn{max-width:1180px;margin:20px auto;padding:0 16px}
+ .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+ .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kpi span{font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}.kpi b{display:block;font-size:22px;color:var(--azulE)}
+ table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px}
+ .t th,.t td{padding:9px 10px;border-bottom:1px solid #eef5f8;text-align:left;vertical-align:top}.t th{background:#eaf5fa;font-size:11px;text-transform:uppercase;color:var(--ink2)}
+ .t td.n{text-align:right;white-space:nowrap}.t small{color:var(--ink3)}
+ select{padding:5px;border-radius:8px;border:1px solid var(--line)}
+ .login{max-width:360px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+ .login input{padding:10px;border:1px solid var(--line);border-radius:10px}
+ .st-pendente{color:#b7791f}.st-vendido{color:var(--ok)}.st-perdido{color:#a12b1f}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><div class="brand"><div><small>Painel do vendedor</small><strong>BH Piscinas e Spa · Orçamentos</strong></div></div></div></header>
+<div class="pn" id="app"></div>
+<script>
+const $=id=>document.getElementById(id);
+const brl=n=>n==null?'—':Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let KEY=sessionStorage.getItem('bhp-admin')||'';
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{'Content-Type':'application/json','x-admin-key':KEY}});if(r.status===401)throw new Error('401');return r.json();}
+function login(msg){
+ $('app').innerHTML=`<form class="login" id="lf"><b>Entrar no painel</b>${msg?`<div class="erro">${msg}</div>`:''}<input id="k" type="password" placeholder="Chave de acesso (ADMIN_KEY)"><button class="btn primary">Entrar</button></form>`;
+ $('lf').onsubmit=e=>{e.preventDefault();KEY=$('k').value;sessionStorage.setItem('bhp-admin',KEY);carregar();};
+}
+async function carregar(){
+ let lista;
+ try{lista=await api('/api/admin/orcamentos');}catch(e){return login(e.message==='401'?'Chave inválida.':'Erro ao carregar.');}
+ const tot=lista.reduce((s,o)=>s+(Number(o.resultado?.total_a_vista)||0),0);
+ const vend=lista.filter(o=>o.status==='vendido');
+ $('app').innerHTML=`<div class="kpis">
+  <div class="kpi"><span>Orçamentos</span><b>${lista.length}</b></div>
+  <div class="kpi"><span>Pendentes</span><b>${lista.filter(o=>o.status==='pendente').length}</b></div>
+  <div class="kpi"><span>Volume orçado (à vista)</span><b>${brl(tot)}</b></div>
+  <div class="kpi"><span>Vendidos</span><b>${vend.length} · ${brl(vend.reduce((s,o)=>s+(Number(o.resultado?.total_a_vista)||0),0))}</b></div></div>
+ <table class="t"><thead><tr><th>Protocolo</th><th>Cliente</th><th>Itens</th><th class="n">À vista</th><th>Status</th><th></th></tr></thead><tbody>
+ ${lista.map(o=>{const r=o.resultado||{};const c=o.cliente||{};const itens=(r.linhas||[]).map(l=>l.qtd+'× '+l.nome).concat((r.sobConsulta||[]).map(s=>s.qtd+'× '+s.nome+' (consulta)'));
+  return `<tr><td><b>${esc(o.protocolo)}</b><br><small>${new Date(o.criado_em).toLocaleString('pt-BR')} · ${esc(o.origem)}</small></td>
+  <td>${esc(c.nome)}<br><small><a href="https://wa.me/${esc(c.telefone)}" target="_blank" rel="noopener">${esc(c.telefone)}</a>${c.cidade?' · '+esc(c.cidade):''}</small></td>
+  <td><small>${itens.slice(0,4).map(esc).join('<br>')}${itens.length>4?'<br>+'+(itens.length-4)+' itens':''}</small></td>
+  <td class="n">${brl(r.total_a_vista)}</td>
+  <td><select data-p="${esc(o.protocolo)}" class="st-${esc(o.status)}">${['pendente','em_atendimento','vendido','perdido'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td>
+  <td><a class="btn ghost" href="/o/${encodeURIComponent(o.protocolo)}" target="_blank" rel="noopener">Abrir</a></td></tr>`;}).join('')||'<tr><td colspan="6">Nenhum orçamento ainda.</td></tr>'}
+ </tbody></table>`;
+ document.querySelectorAll('select[data-p]').forEach(s=>s.onchange=async()=>{await api('/api/admin/orcamentos/'+encodeURIComponent(s.dataset.p),{method:'PATCH',body:JSON.stringify({status:s.value})});carregar();});
+}
+carregar();
+</script>
+</body>
+</html>

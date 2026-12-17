@@ -1,0 +1,257 @@
+{
+  "name": "BH Piscinas — Orçamento pronto (WhatsApp)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bh-piscinas-orcamento",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "id": "01e10ec5-50b0-4697-8b92-020629fc7e48",
+      "name": "Orçamento recebido",
+      "webhookId": "7dc3438f-b872-4637-9623-d6cd9ee18e97"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7109b9cf-19a5-4af0-bfea-9e2f79bc9194",
+              "name": "api_url",
+              "value": "http://localhost:3010",
+              "type": "string"
+            },
+            {
+              "id": "ab040552-dc65-4294-b266-78d239177866",
+              "name": "api_key",
+              "value": "TROCAR_API_KEY",
+              "type": "string"
+            },
+            {
+              "id": "37fb23b7-8958-4eea-a751-a2c3a8a7bd30",
+              "name": "zapi_url",
+              "value": "https://api.z-api.io/instances/SUA_INSTANCIA/token/SEU_TOKEN",
+              "type": "string"
+            },
+            {
+              "id": "6d137194-b766-40c4-924b-1082503c1e1b",
+              "name": "zapi_client_token",
+              "value": "SEU_CLIENT_TOKEN",
+              "type": "string"
+            },
+            {
+              "id": "35bf89a0-295f-445d-ac99-c1a932e8b91e",
+              "name": "grupo_vendedores",
+              "value": "1203630000000000-group",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ],
+      "id": "fbe3e028-4232-4bde-8b3b-20bb612d770b",
+      "name": "Config"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.zapi_url }}/send-text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "={{ $('Config').first().json.zapi_client_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Orçamento recebido').first().json.body.telefone, message: 'Prontinho' + ($('Orçamento recebido').first().json.body.nome ? ', ' + $('Orçamento recebido').first().json.body.nome.split(' ')[0] : '') + '! Segue seu orçamento 👇\\n\\n' + $('Orçamento recebido').first().json.body.resumo + '\\n\\nVer/baixar: ' + $('Orçamento recebido').first().json.body.link + '\\n\\nUm vendedor vai confirmar estoque, frete e condições com você.' }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ],
+      "id": "c7cce33a-74d4-4f03-b074-85eb5146f5fa",
+      "name": "Enviar resumo ao cliente",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "33cca820-3540-4aaa-ae5c-fecef7e2b41c",
+              "leftValue": "={{ !!$('Orçamento recebido').first().json.body.pdf_base64 }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        300
+      ],
+      "id": "f6be5a01-9418-41c0-90c0-fefd05bad9d0",
+      "name": "Tem PDF?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.zapi_url }}/send-document/pdf",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "={{ $('Config').first().json.zapi_client_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Orçamento recebido').first().json.body.telefone, document: 'data:application/pdf;base64,' + $('Orçamento recebido').first().json.body.pdf_base64, fileName: $('Orçamento recebido').first().json.body.protocolo }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        150
+      ],
+      "id": "58d89cee-8afe-42e2-9a4d-d5da7405213c",
+      "name": "Enviar PDF ao cliente",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.zapi_url }}/send-text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "={{ $('Config').first().json.zapi_client_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Config').first().json.grupo_vendedores, message: '🆕 *Novo orçamento ' + $('Orçamento recebido').first().json.body.protocolo + '*\\nCliente: ' + ($('Orçamento recebido').first().json.body.nome || '-') + ($('Orçamento recebido').first().json.body.cidade ? ' · ' + $('Orçamento recebido').first().json.body.cidade : '') + '\\nWhatsApp: https://wa.me/' + $('Orçamento recebido').first().json.body.telefone + '\\n' + ($('Orçamento recebido').first().json.body.tem_sob_consulta ? '⚠️ Tem item sob consulta\\n' : '') + '\\n' + $('Orçamento recebido').first().json.body.resumo + '\\n\\n' + $('Orçamento recebido').first().json.body.link }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        300
+      ],
+      "id": "b7b01c10-c074-47e5-a6f7-14eec664cc97",
+      "name": "Avisar grupo de vendedores",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Orçamento recebido": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Enviar resumo ao cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar resumo ao cliente": {
+      "main": [
+        [
+          {
+            "node": "Tem PDF?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem PDF?": {
+      "main": [
+        [
+          {
+            "node": "Enviar PDF ao cliente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar grupo de vendedores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar PDF ao cliente": {
+      "main": [
+        [
+          {
+            "node": "Avisar grupo de vendedores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

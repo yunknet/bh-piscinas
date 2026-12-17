@@ -1,0 +1,22 @@
+{
+  "name": "bh-piscinas-orcamento",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MVP de orçamento online + agente de IA no WhatsApp para a BH Piscinas e Spa",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js",
+    "n8n": "node scripts/gerar-n8n.js",
+    "db:init": "node -e \"require('child_process').execSync('psql \\\"'+process.env.DATABASE_URL+'\\\" -f db/schema.sql',{stdio:'inherit'})\""
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "pg": "^8.13.1"
+  },
+  "optionalDependencies": {
+    "puppeteer": "^23.10.0"
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "_fonte": "Tabela FIbrapool.pdf + Tabela revenda.pdf (recebidas em 17/12/2026). Itens com preço null = sob consulta (estavam zerados ou com valor inconsistente na tabela).",
+  "condicoes": {
+    "pix": "À vista (PIX / dinheiro / transferência)",
+    "debito": "Cartão débito",
+    "3x": "Cartão 3x",
+    "6x": "Cartão 6x",
+    "9x": "Cartão 9x",
+    "12x": "Cartão 12x"
+  },
+  "frete": { "por_km": 4.5, "minimo": 500, "aplica_em": "itens Fibrapool (piscinas, banheira e spas)" },
+  "categorias": [
+    {
+      "id": "piscinas-fibra", "nome": "Piscinas de fibra", "grupo": "Piscinas e Spas", "icone": "piscina",
+      "colunas": ["pix", "3x", "6x", "9x", "12x"], "frete": true,
+      "itens": [
+        ["Piscina Retangular 3,10 x 1,80 x 0,60 m", [3197.31, 3389.15, 3485.07, 3580.99, 3644.93], {"info": "2.900 L · 71 kg"}],
+        ["Piscina Feijão 3,20 x 1,75 x 0,50 m", [2232.50, 2366.45, 2433.43, 2500.40, 2545.05], {"info": "2.500 L · 49 kg"}],
+        ["Piscina Retangular 4,20 x 2,30 x 1,30 m", [4451.70, 4718.80, 4852.35, 4985.90, 5074.94], {"info": "10.000 L · 127 kg"}],
+        ["Piscina Marajó / Ilha Liz 5,00 x 2,26 x 1,20 m", [4497.30, 4767.14, 4902.06, 5036.98, 5126.92], {"info": "10.000 L · 127 kg"}],
+        ["Piscina Niterói / Maceió 6,00 x 3,00 x 1,30 m", [6864.00, 7275.84, 7481.76, 7687.68, 7824.96], {"info": "18.000 L · 183 kg"}],
+        ["Piscina com praia 6,20 x 2,60 x 1,40 m", [7370.00, 7812.20, 8033.30, 8254.40, 8401.80], {"info": "15.000 L · 173 kg"}],
+        ["Piscina Ilha Bella / Farol 7,30 x 3,30 x 1,30 m", [7833.60, 8303.62, 8538.62, 8773.63, 8930.30], {"info": "27.000 L · 218 kg"}],
+        ["Piscina Retangular 7,20 x 3,40 x 1,40 m", [9735.00, 10319.10, 10611.15, 10903.20, 11097.90], {"info": "29.000 L · 238 kg"}],
+        ["Piscina Retangular 8,40 x 3,35 x 1,40 m", [9576.00, 10150.56, 10437.84, 10725.12, 10916.64], {"info": "38.000 L · 260 kg"}]
+      ]
+    },
+    {
+      "id": "spas-fibra", "nome": "Spas e banheira", "grupo": "Piscinas e Spas", "icone": "spa",
+      "colunas": ["pix", "3x", "6x", "9x", "12x"], "frete": true,
+      "itens": [
+        ["Banheira Dupla 1,80 x 1,19 x 0,40 m", [1936.00, 2052.16, 2110.24, 2168.32, 2207.04], {"info": "290 L · 35 kg", "sugere": "Kit Banheira"}],
+        ["Spa 4 Lugares 1,65 x 1,55 x 0,86 m", [2366.00, 2507.96, 2578.94, 2649.92, 2697.24], {"info": "480 L · 50 kg", "sugere": "Kit Spa 4"}],
+        ["Spa 5 Lugares 2,00 x 2,00 x 0,82 m", [2642.00, 2800.52, 2879.78, 2959.04, 3011.88], {"info": "1.200 L · 59 kg", "sugere": "Kit Spa 5"}],
+        ["Spa 7 Lugares 2,20 x 2,40 x 0,83 m", [3036.00, 3218.16, 3309.24, 3400.32, 3461.04], {"info": "1.400 L · 69 kg", "sugere": "Kit Spa 7"}],
+        ["Spa 8 Lugares 2,20 x 2,40 x 0,87 m", [3624.00, 3841.44, 3950.16, 4058.88, 4131.36], {"info": "1.400 L · 69 kg", "sugere": "Kit Spa 8"}]
+      ]
+    },
+    {
+      "id": "kits-hidro", "nome": "Kits de hidromassagem", "grupo": "Piscinas e Spas", "icone": "jato",
+      "colunas": ["pix"],
+      "nota": "A tabela traz só um valor por kit (sem parcelamento). Parcelado: consultar vendedor.",
+      "itens": [
+        ["Kit Banheira", [3268.10], {"info": "4 jatos turbo, 4 mini jatos, 1 sucção, 1 ralo, 1 entrada d'água + nível, 2 arejadores, aquecedor 8000W 220V c/ painel, 1 cv, 1 LED e hidráulico"}],
+        ["Kit Spa 4", [3143.12], {"info": "4 jatos turbo, 1 sucção, 1 ralo, 1 entrada d'água + nível, 1 arejador, aquecedor 8000W 220V c/ painel, 1 cv, 1 LED e hidráulico"}],
+        ["Kit Spa 5", [3243.59], {"info": "5 jatos turbo, 1 sucção, 1 ralo, 1 entrada d'água + nível, 1 arejador, aquecedor 8000W 220V c/ painel, 1 cv, 2 LEDs e hidráulico"}],
+        ["Kit Spa 7", [3410.55], {"info": "7 jatos turbo, 1 sucção, 1 ralo, 1 entrada d'água + nível, 2 arejadores, aquecedor 8000W 220V c/ painel, 1 cv, 2 LEDs e hidráulico"}],
+        ["Kit Spa 8", [3544.03], {"info": "8 jatos turbo, 1 sucção, 1 ralo, 1 entrada d'água + nível, 2 arejadores, aquecedor 8000W 220V c/ painel, 1 cv, 2 LEDs e hidráulico"}]
+      ]
+    },
+    {
+      "id": "vinil", "nome": "Vinil para piscina", "grupo": "Revestimento e capas", "icone": "vinil",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"], "unidade": "m²",
+      "itens": [
+        ["Vinil Acqualinear 0.6", [71.19, 72.61, 74.67, 76.45, 80.08]],
+        ["Vinil Acqualinear 0.73", [81.80, 83.43, 85.80, 87.85, 92.02]],
+        ["Cipatex 0.8 XP Tramado", [97.71, 99.67, 102.50, 104.94, 109.93]],
+        ["Vinil Vinyliner 0.6", [61.61, 62.84, 64.63, 66.17, 69.31]],
+        ["Vinil Vinyliner 0.73", [72.73, 74.19, 76.30, 78.11, 81.82]]
+      ]
+    },
+    {
+      "id": "capas", "nome": "Capas", "grupo": "Revestimento e capas", "icone": "capa",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"], "unidade": "m²",
+      "itens": [
+        ["Capa Térmica 300", [16.82, 17.15, 17.64, 18.06, 18.92]],
+        ["Capa Térmica 500", [25.63, 26.14, 26.88, 27.53, 28.83]],
+        ["Capa de Proteção", [27.54, 28.09, 28.89, 29.58, 30.98]],
+        ["Enrolador capa térmica até 5,0 x 17,0", [78.03, 79.59, 81.85, 83.80, 87.78], {"un": "un"}]
+      ]
+    },
+    {
+      "id": "conjuntos-filtrantes", "nome": "Conjuntos filtrantes (s/ areia)", "grupo": "Filtragem e bombas", "icone": "filtro",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Conjunto filtrante 1/3 cv WEG", [1134.65, 1157.34, 1190.24, 1218.61, 1276.48]],
+        ["Conjunto filtrante 1/3 cv Confort", [1058.94, 1080.12, 1110.83, 1137.30, 1191.31]],
+        ["Conjunto filtrante 1/2 cv WEG", [1291.02, 1316.84, 1354.28, 1386.55, 1452.39]],
+        ["Conjunto filtrante 1/2 cv Confort", [1165.67, 1188.99, 1222.79, 1251.93, 1311.38]],
+        ["Conjunto filtrante 3/4 cv WEG", [1705.21, 1739.31, 1788.76, 1831.39, 1918.36]],
+        ["Conjunto filtrante 3/4 cv Confort", [1661.40, 1694.63, 1742.81, 1784.35, 1869.08]],
+        ["Conjunto filtrante 1 cv WEG", [2288.00, 2333.76, 2400.12, 2457.32, 2574.00]],
+        ["Conjunto filtrante 1 cv Confort", [2105.50, 2147.61, 2208.67, 2261.31, 2368.69]],
+        ["Conjunto filtrante 1,5 cv Confort", [2852.55, 2909.60, 2992.33, 3063.64, 3209.12]],
+        ["Conjunto filtrante 2,0 cv Confort", [4172.08, 4255.52, 4376.51, 4480.81, 4693.59]],
+        ["Conjunto filtrante 3,0 cv Confort", [5647.00, 5759.94, 5923.70, 6064.87, 6352.87]]
+      ]
+    },
+    {
+      "id": "motobombas", "nome": "Motobombas piscina", "grupo": "Filtragem e bombas", "icone": "bomba",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Motobomba 1/3 cv WEG c/ filtro cartucho", [1204.68, 1228.77, 1263.71, 1293.82, 1355.26]],
+        ["Motobomba 1/3 cv WEG", [855.34, 872.45, 897.25, 918.64, 962.26]],
+        ["Motobomba 1/2 cv WEG", [983.64, 1003.31, 1031.84, 1056.43, 1106.60]],
+        ["Motobomba 3/4 cv WEG", [988.33, 1008.09, 1036.75, 1061.46, 1111.87]],
+        ["Motobomba 1 cv c/ pré-filtro WEG", [1199.54, 1223.54, 1258.32, 1288.31, 1349.49]],
+        ["Motobomba 1/3 cv Confort", [703.35, 717.41, 737.81, 755.39, 791.27]],
+        ["Motobomba 1/2 cv Confort", [768.59, 783.96, 806.25, 825.47, 864.67]],
+        ["Motobomba 3/4 cv Confort", [826.14, 842.66, 866.62, 887.27, 929.41]],
+        ["Motobomba 1 cv c/ pré-filtro Confort", [876.02, 893.54, 918.95, 940.85, 985.53]],
+        ["Motobomba 1,5 cv c/ pré-filtro Confort", [1214.27, 1238.55, 1273.77, 1304.12, 1366.05]],
+        ["Motobomba 2,0 cv c/ pré-filtro Confort", [1754.92, 1790.01, 1840.91, 1884.78, 1974.28]],
+        ["Motobomba 3,0 cv c/ pré-filtro Confort", [2071.04, 2112.46, 2172.52, 2224.29, 2329.91]]
+      ]
+    },
+    {
+      "id": "motobombas-hidro", "nome": "Motobombas hidro / spa / solar", "grupo": "Filtragem e bombas", "icone": "bomba",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Motobomba 1/2 cv sem filtro Claw", [537.40, 548.14, 563.73, 577.16, 604.57]],
+        ["Motobomba 1,0 cv sem filtro Claw", [632.58, 645.23, 663.57, 679.39, 711.65]],
+        ["Motobomba 1,5 cv sem filtro Claw", [834.55, 851.24, 875.44, 896.31, 938.87]]
+      ]
+    },
+    {
+      "id": "filtros", "nome": "Filtros e válvulas", "grupo": "Filtragem e bombas", "icone": "filtro",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Filtro F-350 / VC35 / V30", [403.36, 411.43, 423.13, 433.21, 453.78]],
+        ["Filtro F-450 / VC45", [451.74, 460.77, 473.87, 485.16, 508.20]],
+        ["Filtro F-550 / VC55", [881.72, 899.35, 924.92, 946.97, 991.93]],
+        ["Filtro F-650 / VC65", [1307.17, 1333.32, 1371.23, 1403.90, 1470.57]],
+        ["Filtro VC75 p/ 2 cv", [2349.65, 2396.64, 2464.78, 2523.52, 2643.35]],
+        ["Filtro VC95 p/ 3 cv", [3076.78, 3138.32, 3227.54, 3304.46, 3461.38]],
+        ["Válvula multivias 6 vias", [306.75, 312.88, 321.78, 329.44, 345.09]],
+        ["Filtro Cartucho 3/4\"", [218.37, 222.74, 229.07, 234.53, 245.67]],
+        ["Filtro Cartucho 10\"", [702.51, 716.56, 736.94, 754.50, 790.33]],
+        ["Refil Cartucho 3/4\"", [110.03, 112.23, 115.42, 118.17, 123.79]],
+        ["Refil Cartucho 10\"", [196.36, 200.29, 205.99, 210.90, 220.91]]
+      ]
+    },
+    {
+      "id": "instalacao", "nome": "Instalação e acabamento", "grupo": "Acessórios", "icone": "ferramenta",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Areia (filtro)", [31.10, 31.72, 32.62, 33.40, 34.98]],
+        ["Perfil rígido", [17.76, 18.12, 18.63, 19.08, 19.98]],
+        ["Perfil Flangeamento Branco", [89.55, 91.35, 93.94, 96.18, 100.75]],
+        ["Espuma vedação colante", [14.81, 15.11, 15.54, 15.91, 16.66]],
+        ["Baguete / cunha", [4.79, 4.89, 5.03, 5.15, 5.39]],
+        ["Baguete / H3", [9.90, 10.10, 10.39, 10.64, 11.14]],
+        ["Baguete em T (tampão)", [15.85, 16.17, 16.63, 17.02, 17.83]],
+        ["Manta 90 m²", [844.28, 861.17, 885.65, 906.76, 949.82]],
+        ["Cola vinil", [23.81, 24.28, 24.97, 25.57, 26.78]],
+        ["Mangueira 1.1/2 comum azul (metro)", [7.63, 7.78, 8.00, 8.19, 8.58], {"un": "m"}],
+        ["Mangueira 1.1/2 c/ silicone (metro)", [12.50, 12.75, 13.11, 13.43, 14.06], {"un": "m"}],
+        ["Mangueira 1.1/2 comum azul c/ 30 m", [226.98, 231.52, 238.11, 243.78, 255.36]],
+        ["Mangueira 1.1/2 c/ silicone c/ 30 m", [373.93, 381.41, 392.25, 401.60, 420.67]],
+        ["Emenda mangueira", [17.48, 17.83, 18.33, 18.77, 19.66]]
+      ]
+    },
+    {
+      "id": "escadas", "nome": "Escadas, bancos e mesas", "grupo": "Acessórios", "icone": "escada",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Escada 2 degraus inox", [421.16, 429.59, 441.80, 452.33, 473.81]],
+        ["Escada 3 degraus inox", [581.15, 592.77, 609.63, 624.15, 653.79]],
+        ["Escada 4 degraus inox", [650.05, 663.05, 681.90, 698.15, 731.30]],
+        ["Escada 5 degraus inox", [698.04, 712.00, 732.24, 749.69, 785.29]],
+        ["Borracha escada simples", [7.41, 7.55, 7.77, 7.95, 8.33]],
+        ["Borracha escada reforçada Sodramar", [62.63, 63.88, 65.70, 67.26, 70.46]],
+        ["Chumbador para escada ABS", [14.27, 14.55, 14.97, 15.32, 16.05]],
+        ["Degrau escada ABS", [58.48, 59.65, 61.35, 62.81, 65.79]],
+        ["Degrau escada inox", [105.80, 107.92, 110.99, 113.63, 119.03]],
+        ["Mesa inox 60 cm diâmetro s/ chumbador", [27.73, 28.28, 29.09, 29.78, 31.19]],
+        ["Banco inox", [27.73, 28.28, 29.09, 29.78, 31.19]],
+        ["Chumbador banco/mesa ABS", [107.07, 109.21, 112.32, 114.99, 120.45]],
+        ["Chumbador banco/mesa inox", [190.46, 194.27, 199.80, 204.56, 214.27]],
+        ["Ombrelone 2,40 m diâmetro", null]
+      ]
+    },
+    {
+      "id": "limpeza", "nome": "Limpeza e manutenção", "grupo": "Acessórios", "icone": "limpeza",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Kit Limpeza Light Netuno (reta)", [4.76, 4.86, 4.99, 5.11, 5.36]],
+        ["Kit Limpeza Netuno (curva)", [4.76, 4.86, 4.99, 5.11, 5.36]],
+        ["Rodo c/ escova", [45.49, 46.40, 47.72, 48.86, 51.18]],
+        ["Rodo esfera", [57.11, 58.25, 59.91, 61.34, 64.25]],
+        ["Aspirador Venturi", [114.28, 116.57, 119.88, 122.74, 128.57]],
+        ["Rodo 8 rodas", [53.96, 55.04, 56.60, 57.95, 60.70]],
+        ["Rodo Jumbo 3 rodas", [57.59, 58.74, 60.41, 61.85, 64.79]],
+        ["Cabo 2 metros", [47.71, 48.66, 50.05, 51.24, 53.67]],
+        ["Cabo 3 metros", [75.63, 77.14, 79.33, 81.22, 85.08]],
+        ["Cabo 4 metros", [90.99, 92.81, 95.45, 97.72, 102.36]],
+        ["Cabo 5 metros", [120.01, 122.41, 125.89, 128.89, 135.01]],
+        ["Cabo 6 metros", [151.65, 154.69, 159.08, 162.88, 170.61]],
+        ["Cabo 8 metros", [227.41, 231.96, 238.56, 244.24, 255.84]],
+        ["Peneira plástica c/ cabo 1,5 m", [44.17, 45.05, 46.33, 47.44, 49.69]],
+        ["Peneira metálica", [20.65, 21.06, 21.66, 22.18, 23.23]],
+        ["Peneira plástica", [25.17, 25.67, 26.40, 27.03, 28.31]],
+        ["Peneira plus", [0.77, 0.78, 0.80, 0.82, 0.86]],
+        ["Peneira Pelicano", [43.72, 44.60, 45.86, 46.96, 49.19]],
+        ["Escova curva", [26.03, 26.55, 27.31, 27.96, 29.28]],
+        ["Escova reta", null],
+        ["Trava cabo telescópio", [14.44, 14.73, 15.15, 15.51, 16.25]],
+        ["Ponteira", [6.71, 6.84, 7.03, 7.20, 7.54]],
+        ["Adaptador rosca fina", [5.81, 5.92, 6.09, 6.24, 6.53]],
+        ["Adaptador rosca grossa", [16.49, 16.82, 17.30, 17.71, 18.55]],
+        ["Robô MX6 Zodiac", null]
+      ]
+    },
+    {
+      "id": "tratamento", "nome": "Tratamento da água", "grupo": "Tratamento", "icone": "gota",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Kit pH e CL", [26.48, 27.01, 27.78, 28.44, 29.79]],
+        ["Reagente pH", [10.36, 10.57, 10.87, 11.13, 11.65]],
+        ["Reagente CL", [10.36, 10.57, 10.87, 11.13, 11.65]],
+        ["Dosador de cloro", [236.46, 241.19, 248.05, 253.96, 266.02]],
+        ["Clorador flutuante", [21.54, 21.97, 22.59, 23.13, 24.23]],
+        ["Clorador flutuante mini", [15.73, 16.05, 16.50, 16.89, 17.70]]
+      ]
+    },
+    {
+      "id": "quimicos", "nome": "Químicos", "grupo": "Tratamento", "icone": "gota",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "nota": "Os valores de químicos na tabela recebida (R$ 0,37 a R$ 0,67) parecem incorretos. Ficam sob consulta até a empresa confirmar.",
+      "itens": [
+        ["Cloro 10 kg 3 em 1", null],
+        ["Cloro 1 kg 3 em 1", null],
+        ["Limpa bordas 1 L", null],
+        ["Clarificante 1 L", null],
+        ["Algicida manutenção 1 L", null],
+        ["Algicida choque 1 L", null],
+        ["Sulfato de alumínio 2 kg", null],
+        ["Carbonato de sódio 2 kg (pH+)", null],
+        ["Bicarbonato de sódio 2 kg (eleva alcalinidade)", null],
+        ["Pastilha de cloro 200 g", null]
+      ]
+    },
+    {
+      "id": "geradores", "nome": "Geradores de ozônio e cloro", "grupo": "Tratamento", "icone": "gota",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Gerador Ozônio SPA Mini", [664.95, 678.25, 697.54, 714.16, 748.07]],
+        ["Gerador Ozônio 15 m³", [1345.46, 1372.37, 1411.39, 1445.02, 1513.64]],
+        ["Gerador Ozônio 25 m³", [1421.16, 1449.58, 1490.80, 1526.32, 1598.80]],
+        ["Gerador Ozônio 35 m³", [1478.29, 1507.86, 1550.73, 1587.68, 1663.08]],
+        ["Gerador Ozônio 45 m³", [1583.98, 1615.66, 1661.60, 1701.20, 1781.98]],
+        ["Gerador Ozônio 55 m³", [1679.68, 1713.27, 1761.99, 1803.98, 1889.64]],
+        ["Gerador Ozônio 70 m³", [1753.95, 1789.03, 1839.90, 1883.74, 1973.20]],
+        ["Gerador de cloro Pro 08 - 36 m³", [1962.59, 2001.84, 2058.76, 2107.82, 2207.91]],
+        ["Gerador de cloro Pro 15 - 67 m³", [2555.07, 2606.17, 2680.27, 2744.15, 2874.45]],
+        ["Gerador de cloro Pro 20 - 90 m³", [2925.37, 2983.88, 3068.71, 3141.85, 3291.04]]
+      ]
+    },
+    {
+      "id": "cascatas", "nome": "Cascatas", "grupo": "Acessórios", "icone": "cascata",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Cascata embutir fibra frente inox 40 cm", [282.80, 288.46, 296.66, 303.73, 318.15]],
+        ["Cascata embutir fibra frente inox 60 cm", [378.50, 386.07, 397.05, 406.51, 425.81]],
+        ["Cascata embutir fibra frente inox 80 cm", [451.34, 460.37, 473.46, 484.74, 507.76]],
+        ["Cascata embutir fibra frente inox 1,00 m", [635.59, 648.31, 666.74, 682.63, 715.04]],
+        ["Cascata embutir toda inox 1,50 m", [1078.94, 1100.52, 1131.81, 1158.78, 1213.81]],
+        ["Cascata embutir toda inox 2,00 m", [1464.58, 1493.87, 1536.34, 1572.96, 1647.65]],
+        ["Cascata embutir frente inox 3,0 cm", [84.38, 86.06, 88.51, 90.62, 94.92]],
+        ["Cascata High Tech 1,05 m inox", [928.40, 946.96, 973.89, 997.10, 1044.44]],
+        ["Cascata High Tech 80 cm inox", [465.10, 474.40, 487.89, 499.51, 523.23]],
+        ["Cascata High Tech 70 cm inox média", [429.55, 438.14, 450.60, 461.33, 483.24]],
+        ["Cascata High Tech 50 cm inox Jr", [322.16, 328.60, 337.95, 346.00, 362.43]],
+        ["Cascata Slim inox 70 cm", [184.09, 187.77, 193.11, 197.71, 207.10]],
+        ["Cascata Splash inox", [184.09, 187.77, 193.11, 197.71, 207.10]]
+      ]
+    },
+    {
+      "id": "dispositivos", "nome": "Dispositivos", "grupo": "Peças e dispositivos", "icone": "peca",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Kit dreno (1 dreno, 2 ret, 1 asp e 1 nível)", [224.78, 229.28, 235.80, 241.41, 252.88]],
+        ["Kit dreno Prata (1 dreno, 2 ret, 1 asp e 1 nível)", [186.41, 190.14, 195.55, 200.21, 209.71]],
+        ["Kit dreno duplo (2 drenos, 2 ret, 1 asp e 1 nível)", [321.62, 328.05, 337.38, 345.42, 361.82]],
+        ["Disp. retorno vinil", [31.42, 32.05, 32.96, 33.75, 35.35]],
+        ["Disp. aspiração vinil", [31.42, 32.05, 32.96, 33.75, 35.35]],
+        ["Disp. nível vinil", [31.42, 32.05, 32.96, 33.75, 35.35]],
+        ["Disp. hidro vinil", [48.23, 49.19, 50.59, 51.79, 54.25]],
+        ["Dreno vinil", [122.77, 125.22, 128.79, 131.85, 138.12]],
+        ["Disp. retorno fibra", [22.79, 23.25, 23.91, 24.48, 25.64]],
+        ["Disp. aspiração fibra", [22.79, 23.25, 23.91, 24.48, 25.64]],
+        ["Disp. hidro fibra", [36.57, 37.30, 38.36, 39.28, 41.14]],
+        ["Dreno fibra", [25.09, 25.59, 26.32, 26.95, 28.23]],
+        ["Disp. inox retorno Brustec 50 mm", [41.35, 42.18, 43.38, 44.41, 46.52]],
+        ["Disp. inox aspiração Brustec 50 mm", [44.60, 45.49, 46.78, 47.90, 50.17]],
+        ["Disp. inox nível Brustec 50 mm", [43.75, 44.62, 45.89, 46.99, 49.22]],
+        ["Disp. inox hidro Brustec 50 mm", [70.55, 71.97, 74.01, 75.78, 79.37]],
+        ["Dreno azulejo Inaqua 50 mm ABS", [88.59, 90.37, 92.94, 95.15, 99.67]],
+        ["Dreno azulejo Inaqua 50 mm Anti Hair", [159.41, 162.60, 167.23, 171.21, 179.34]],
+        ["Canhão para hidro vinil/fibra", [26.83, 27.36, 28.14, 28.81, 30.18]],
+        ["Canhão para hidro azulejo", [30.80, 31.42, 32.31, 33.08, 34.65]],
+        ["Kit flange disp. vinil Sodramar", [45.90, 46.82, 48.15, 49.30, 51.64]],
+        ["Skimmer ABS médio", [188.54, 192.31, 197.77, 202.49, 212.10]],
+        ["Anel disp. vinil Summers/Sibrape", [11.11, 11.33, 11.65, 11.93, 12.50]],
+        ["Junta disp. vinil Summers/Sibrape", [4.76, 4.86, 4.99, 5.11, 5.36]],
+        ["Acab. disp. ret/asp/nível Summers/Sibrape", [14.28, 14.57, 14.98, 15.34, 16.07]],
+        ["Anel dreno vinil Summers/Sibrape", [25.39, 25.90, 26.64, 27.27, 28.57]],
+        ["Junta dreno vinil Summers/Sibrape", [12.70, 12.95, 13.32, 13.64, 14.28]],
+        ["Tampa dreno vinil Summers/Sibrape", [46.02, 46.94, 48.28, 49.43, 51.78]],
+        ["Anel disp. antigo 1.1/2 vinil Sibrape", [20.63, 21.04, 21.64, 22.16, 23.21]],
+        ["Junta disp. antigo 1.1/2 vinil Sibrape", [15.87, 16.19, 16.65, 17.04, 17.85]],
+        ["Acab. disp. antigo 1.1/2 vinil Sibrape", [26.98, 27.52, 28.30, 28.98, 30.35]],
+        ["Anel dreno vinil antigo 1.1/2 Sibrape", [30.15, 30.76, 31.63, 32.38, 33.92]],
+        ["Junta dreno vinil antigo 1.1/2 Sibrape", [14.28, 14.57, 14.98, 15.34, 16.07]],
+        ["Tampa dreno vinil antigo 1.1/2 Sibrape", [33.33, 33.99, 34.96, 35.79, 37.49]],
+        ["Acab. disp. ret/asp/nível antigo 1.1/2 vinil Sibrape", [30.15, 30.76, 31.63, 32.38, 33.92]],
+        ["Anel disp. vinil Netuno", [9.52, 9.71, 9.99, 10.23, 10.71]],
+        ["Junta disp. vinil Netuno", [4.13, 4.21, 4.33, 4.43, 4.64]],
+        ["Acab. disp. ret/asp/nível vinil Netuno", [9.36, 9.55, 9.82, 10.06, 10.53]],
+        ["Anel dreno vinil Netuno", [19.04, 19.42, 19.98, 20.45, 21.42]],
+        ["Junta dreno vinil Netuno", [11.11, 11.33, 11.65, 11.93, 12.50]],
+        ["Tampa dreno vinil Netuno", [25.39, 25.90, 26.64, 27.27, 28.57]],
+        ["Parafuso inox dispositivo", [3.02, 3.08, 3.16, 3.24, 3.39]],
+        ["Anel LED nicho Netuno", [14.28, 14.57, 14.98, 15.34, 16.07]],
+        ["Junta LED nicho Netuno", [13.33, 13.60, 13.98, 14.32, 15.00]],
+        ["Anel LED nicho antigo Sibrape", [25.39, 25.90, 26.64, 27.27, 28.57]],
+        ["Junta LED nicho antigo Sibrape", [17.46, 17.81, 18.31, 18.75, 19.64]],
+        ["Tampinha disp. anti-turbilhão Netuno", [9.11, 9.29, 9.55, 9.78, 10.24]],
+        ["Tampa disp. anti-turbilhão Brustec", [10.54, 10.75, 11.05, 11.32, 11.85]]
+      ]
+    },
+    {
+      "id": "pecas-spa", "nome": "Dispositivos e painel SPA", "grupo": "Peças e dispositivos", "icone": "jato",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Dreno SPA Cód. 001185", [40.94, 41.76, 42.95, 43.97, 46.06]],
+        ["Arejador Cód. 003172", [20.76, 21.17, 21.78, 22.29, 23.35]],
+        ["Válvula ladrão Cód. 001030", [41.66, 42.49, 43.70, 44.74, 46.87]],
+        ["Sucção Plus Cód. 001180", [32.80, 33.46, 34.41, 35.23, 36.90]],
+        ["Mini jato Cód. 001206", [18.52, 18.89, 19.42, 19.89, 20.83]],
+        ["Borbulhador Cód. 001290", [31.42, 32.05, 32.96, 33.75, 35.35]],
+        ["Tampa 32 mm Cód. 46951", [10.11, 10.31, 10.60, 10.86, 11.37]],
+        ["Manifold Cód. 46403", [14.28, 14.57, 14.98, 15.34, 16.07]],
+        ["Tampa manifold cap 20 mm Cód. 47819", [9.39, 9.57, 9.85, 10.08, 10.56]],
+        ["Jato hidro T duplo Cód. 001043", [29.76, 30.36, 31.22, 31.96, 33.48]],
+        ["Kit Air Blower completo", [1842.35, 1879.20, 1932.62, 1978.68, 2072.64]],
+        ["Aquecedor elétrico 8000 W 220 V (SPA)", [1037.90, 1058.66, 1088.76, 1114.70, 1167.64]],
+        ["Painel Finger-3 sensor nível, hidro 1", [693.68, 707.55, 727.67, 745.01, 780.39]],
+        ["Botão pneumático", [35.55, 36.26, 37.29, 38.18, 39.99]],
+        ["Microswitch", [76.18, 77.70, 79.91, 81.81, 85.70]],
+        ["Mangueira bege água p/ jatos Plus", [18.28, 18.65, 19.18, 19.64, 20.57]],
+        ["Mangueira transparente ar p/ jatos Plus", [13.27, 13.53, 13.92, 14.25, 14.93]],
+        ["Mangueira bege água p/ mini jatos", [15.45, 15.76, 16.21, 16.59, 17.38]],
+        ["Mangueira transparente ar p/ mini jatos", [7.23, 7.37, 7.58, 7.76, 8.13]]
+      ]
+    },
+    {
+      "id": "led", "nome": "Iluminação LED", "grupo": "Iluminação e elétrica", "icone": "led",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["LED 6 W mono grande antigo aro branco", [134.54, 137.24, 141.14, 144.50, 151.36]],
+        ["LED 9 W RGB 25 mm ABS cabo 10 m", [208.62, 212.79, 218.84, 224.05, 234.69]],
+        ["LED 9 W RGB 25 mm ABS", [59.54, 60.73, 62.46, 63.95, 66.98]],
+        ["LED 9 W RGB 25 mm inox", [133.81, 136.49, 140.37, 143.72, 150.54]],
+        ["Fonte 12 V 5 A", [32.59, 33.24, 34.18, 35.00, 36.66]],
+        ["Fonte 12 V 10 A", [114.58, 116.87, 120.20, 123.06, 128.90]],
+        ["Fonte 12 V 20 A chaveada", [195.99, 199.91, 205.60, 210.50, 220.49]],
+        ["Fonte 12 V 50 A chaveada", [256.30, 261.43, 268.86, 275.27, 288.34]],
+        ["Controle LED + 2 aux s/ fonte", [408.73, 416.90, 428.75, 438.97, 459.82]],
+        ["Controle remoto s/ fonte", [133.10, 135.76, 139.62, 142.95, 149.73]],
+        ["Caixa de passagem inox c/ regulagem", [23.27, 23.73, 24.41, 24.99, 26.18]],
+        ["Caixa de passagem inox s/ regulagem", [23.27, 23.73, 24.41, 24.99, 26.18]],
+        ["Nicho LED rosca 1/2 vinil", [22.15, 22.59, 23.24, 23.79, 24.92]],
+        ["Nicho LED rosca 1/2 fibra/rosca", [13.15, 13.41, 13.79, 14.12, 14.79]],
+        ["Adaptador LED 25x50", [14.55, 14.84, 15.27, 15.63, 16.37]]
+      ]
+    },
+    {
+      "id": "aquecimento", "nome": "Aquecimento (solar, elétrico e bomba de calor)", "grupo": "Aquecimento", "icone": "sol",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Placa solar 2 x 0,50", null],
+        ["Placa solar 3 x 0,50", null],
+        ["Placa solar 4 x 0,50", null],
+        ["Kit interligação solar", null],
+        ["Quadro solar CDT", [235.67, 240.38, 247.22, 253.11, 265.13]],
+        ["Luva sensor", [19.39, 19.78, 20.34, 20.83, 21.82]],
+        ["Válvula quebra-vácuo", [145.74, 148.65, 152.88, 156.52, 163.96]],
+        ["Bomba de calor Inverter NT30", [8474.58, 8644.07, 8889.83, 9101.70, 9533.90]],
+        ["Bomba de calor Inverter NT40", [10254.67, 10459.76, 10757.14, 11013.51, 11536.50]],
+        ["Bomba de calor Inverter NT50", [11557.33, 11788.47, 12123.64, 12412.57, 13001.99]],
+        ["Bomba de calor Inverter NT65", [13759.29, 14034.48, 14433.50, 14777.48, 15479.20]],
+        ["Aquecedor elétrico p/ 10.000 L manual", [1259.02, 1284.20, 1320.71, 1352.19, 1416.40]],
+        ["Aquecedor elétrico p/ 20.000 L manual", [1438.88, 1467.66, 1509.39, 1545.36, 1618.74]],
+        ["Aquecedor elétrico p/ 30.000 L manual", [1528.81, 1559.39, 1603.72, 1641.94, 1719.91]],
+        ["Aquecedor elétrico p/ 40.000 L manual", [1618.74, 1651.11, 1698.06, 1738.53, 1821.08]],
+        ["Aquecedor elétrico p/ 50.000 L manual", [1708.67, 1742.84, 1792.39, 1835.11, 1922.25]],
+        ["Aquecedor elétrico p/ 60.000 L manual", [1798.60, 1834.57, 1886.73, 1931.70, 2023.43]],
+        ["Quadro controle de temperatura", [280.67, 286.28, 294.42, 301.44, 315.75]]
+      ]
+    },
+    {
+      "id": "sauna", "nome": "Sauna", "grupo": "Sauna", "icone": "sauna",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Sauna a gás 15 m³ c/ acendimento e termostato", [3713.58, 3787.85, 3895.55, 3988.38, 4177.78]],
+        ["Sauna a gás 20 m³ c/ acendimento e termostato", [4142.07, 4224.91, 4345.03, 4448.58, 4659.83]],
+        ["Sauna a gás 25 m³ c/ acendimento e termostato", [5014.76, 5115.06, 5260.48, 5385.85, 5641.61]],
+        ["Sauna a gás 35 m³ c/ acendimento e termostato", [5641.79, 5754.62, 5918.23, 6059.28, 6347.01]],
+        ["Sauna elétrica 6 kW bif.", [3414.73, 3483.03, 3582.06, 3667.42, 3841.57]],
+        ["Sauna elétrica 9 kW bif. c/ quadro digital", [3542.70, 3613.55, 3716.29, 3804.86, 3985.54]],
+        ["Sauna elétrica 12 kW bif. c/ quadro digital", [3776.52, 3852.05, 3961.57, 4055.98, 4248.58]],
+        ["Sauna elétrica 15 kW bif. c/ quadro digital", [4512.36, 4602.60, 4733.46, 4846.27, 5076.40]],
+        ["Sauna elétrica 18 kW bif. c/ quadro digital", [4749.26, 4844.24, 4981.97, 5100.70, 5342.91]],
+        ["Sauna elétrica 12 kW trif. c/ quadro digital", [4150.63, 4233.64, 4354.01, 4457.77, 4669.46]],
+        ["Sauna elétrica 15 kW trif. c/ quadro digital", [4992.70, 5092.56, 5237.34, 5362.16, 5616.79]],
+        ["Sauna elétrica 18 kW trif. c/ quadro digital", [5574.50, 5685.99, 5847.65, 5987.01, 6271.31]],
+        ["Porta de sauna alumínio 1,90 x 0,57 esquerda", [1407.14, 1435.28, 1476.09, 1511.27, 1583.03]],
+        ["Porta de sauna alumínio 1,90 x 0,57 direita", [1407.14, 1435.28, 1476.09, 1511.27, 1583.03]]
+      ]
+    },
+    {
+      "id": "casa-maquinas", "nome": "Tampa casa de máquinas", "grupo": "Acessórios", "icone": "ferramenta",
+      "colunas": ["pix", "debito", "3x", "6x", "12x"],
+      "itens": [
+        ["Tampa c/ dreno 80x80 nível piso xadrez", [1599.70, 1631.69, 1678.08, 1718.07, 1799.66]],
+        ["Tampa c/ dreno 90x90 nível piso xadrez", [1871.07, 1908.49, 1962.76, 2009.53, 2104.96]],
+        ["Tampa c/ dreno 90x90 rebaixado p/ acabamento", [1921.06, 1959.48, 2015.20, 2063.22, 2161.20]]
+      ]
+    }
+  ]
+}
