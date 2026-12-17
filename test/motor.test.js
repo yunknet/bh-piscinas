@@ -2,9 +2,9 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const Motor = require('../src/motor');
+const Motor = require('../public/js/motor');
 
-const RAW = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'catalogo.json'), 'utf8'));
+const RAW = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'catalogo.json'), 'utf8'));
 const CAT = Motor.montarCatalogo(RAW);
 const id = nome => { const p = CAT.produtos.find(x => x.nome === nome); assert.ok(p, 'produto não encontrado: ' + nome); return p.id; };
 
@@ -71,4 +71,27 @@ test('busca por início de palavra', () => {
   assert.deepStrictEqual(nomes, ['Spa 5 Lugares 2,00 x 2,00 x 0,82 m']);
   assert.ok(Motor.buscar(CAT, 'motobomba 1/2').some(p => p.nome === 'Motobomba 1/2 cv WEG'));
   assert.ok(Motor.buscar(CAT, 'aquecedor eletrico').length >= 6);
+});
+
+test('vinil: área = fundo + paredes, calculada pelas medidas (servidor ignora qtd do site)', () => {
+  const v = id('Vinil Acqualinear 0.6');
+  const r = Motor.calcular(CAT, [{ id: v, qtd: 1, medidas: { c: 8, l: 4, p: 1.4 } }], {});
+  assert.deepStrictEqual(Motor.areaVinil({ c: 8, l: 4, p: 1.4 }), { fundo: 32, paredes: 33.6, total: 65.6 });
+  assert.strictEqual(r.linhas[0].qtd, 65.6);
+  assert.strictEqual(r.totais.pix.produtos, Motor.r2(65.6 * 71.19));
+  assert.strictEqual(r.frete, null);
+});
+
+test('capa: área = comprimento × largura; medidas absurdas são rejeitadas', () => {
+  const c = id('Capa Térmica 300');
+  assert.strictEqual(Motor.calcular(CAT, [{ id: c, qtd: 999, medidas: { c: 6, l: 3 } }], {}).linhas[0].qtd, 18);
+  assert.deepStrictEqual(Motor.calcular(CAT, [{ id: c, qtd: 1, medidas: { c: 500, l: 3 } }], {}).invalidos, [c]);
+});
+
+test('desenho técnico: medidas do modelo e cotas no SVG', () => {
+  const d = Motor.dimensoes('Piscina Niterói / Maceió 6,00 x 3,00 x 1,30 m');
+  assert.deepStrictEqual(d, { c: 6, l: 3, p: 1.3 });
+  const svg = Motor.desenho('modelo', d, { formato: 'retangular' });
+  assert.ok(svg.startsWith('<svg') && svg.includes('6,00 m') && svg.includes('1,30 m'));
+  assert.ok(Motor.desenho('vinil', { c: 8, l: 4, p: 1.4 }).includes('paredes 33,60 m²'));
 });

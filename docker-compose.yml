@@ -2,7 +2,7 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: bhpiscinas
+      POSTGRES_DB: n8n_bh_piscinas
       POSTGRES_USER: bhpiscinas
       POSTGRES_PASSWORD: ${PG_PASSWORD:-troque-esta-senha}
     volumes:
@@ -12,9 +12,9 @@ services:
     build: .
     env_file: .env
     environment:
-      DATABASE_URL: postgres://bhpiscinas:${PG_PASSWORD:-troque-esta-senha}@db:5432/bhpiscinas
+      DATABASE_URL: postgres://bhpiscinas:${PG_PASSWORD:-troque-esta-senha}@db:5432/n8n_bh_piscinas
     ports:
-      - "3010:3010"
+      - "3005:3005"
     depends_on: [db]
 volumes:
   pgdata:

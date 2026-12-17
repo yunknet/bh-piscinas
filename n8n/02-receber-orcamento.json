@@ -1,0 +1,832 @@
+{
+  "name": "BH Piscinas - Receber Orçamento",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "orcamento-bh-piscinas",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://SEU-SITE-DE-ORCAMENTO"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -2704,
+        2752
+      ],
+      "id": "dc643b51-a62c-431c-9b4a-e5b631784f89",
+      "name": "Webhook Orçamento",
+      "webhookId": "4e16ce95-b34c-468f-bd37-49cf9ce5b17c"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT telefone, nome_lead FROM link_tokens WHERE token = '{{ $json.body.token }}' AND expira_em > NOW() AND usado = false LIMIT 1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        -2480,
+        2752
+      ],
+      "id": "63f8a5bd-3345-4e69-a567-535612565250",
+      "name": "Buscar Token",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "TROCAR",
+          "name": "BH Piscinas Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-token",
+              "leftValue": "={{ $json.telefone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2256,
+        2752
+      ],
+      "id": "5ffe3b2e-6a98-4912-98b8-43b47bf1a226",
+      "name": "Token Válido?"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({\"ok\":false,\"error\":\"token inválido ou expirado\"}) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -2032,
+        2944
+      ],
+      "id": "74569e58-8f35-4944-a757-028813bcf4d1",
+      "name": "Responder Token Inválido"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "telefone",
+              "value": "={{ $('Buscar Token').first().json.telefone }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "nome_lead",
+              "value": "={{ $('Buscar Token').first().json.nome_lead }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "token",
+              "value": "={{ $('Webhook Orçamento').first().json.body.token }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "itens",
+              "value": "={{ $('Webhook Orçamento').first().json.body.itens }}",
+              "type": "array"
+            },
+            {
+              "id": "a5",
+              "name": "protocolo",
+              "value": "={{ 'ORC-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random()*9000)+1000) }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "telefone_wa",
+              "value": "={{ (function(){ var s=String($('Buscar Token').first().json.telefone||'').replace(/\\D/g,''); if(s.length===12 && s.slice(0,2)==='55' && /^[6-9]/.test(s.slice(4))) s=s.slice(0,4)+'9'+s.slice(4); return s; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "frete_km",
+              "value": "={{ Number($('Webhook Orçamento').first().json.body.frete_km) || 0 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2032,
+        2752
+      ],
+      "id": "9020d29c-0c38-4685-984e-68fdaf9e2fa7",
+      "name": "Montar Dados"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3005/pdf",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ itens: $json.itens, protocolo: $json.protocolo, frete_km: $json.frete_km }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1824,
+        2752
+      ],
+      "id": "0f614b0c-eab5-46f1-adb0-494b84269326",
+      "name": "Gerar PDF"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO orcamentos (protocolo, token, telefone, itens_json, valor_total, status) VALUES ('{{ $('Montar Dados').first().json.protocolo }}', '{{ $('Montar Dados').first().json.token }}', '{{ $('Montar Dados').first().json.telefone }}', $1::jsonb, {{ $('Gerar PDF').first().json.valor_total }}, 'pendente');",
+        "options": {
+          "queryReplacement": "={{ JSON.stringify($('Gerar PDF').first().json.itens) }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        -1600,
+        2752
+      ],
+      "id": "c462786e-5d88-46ee-98be-f7a9a9f5823d",
+      "name": "Salvar Orçamento",
+      "credentials": {
+        "postgres": {
+          "id": "TROCAR",
+          "name": "BH Piscinas Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/SEU_ZAPI_INSTANCE_ID/token/SEU_ZAPI_TOKEN/send-text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "SEU_ZAPI_CLIENT_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Montar Dados').first().json.telefone, message: 'Recebemos seu orçamento! Protocolo ' + $('Montar Dados').first().json.protocolo + '. Total estimado à vista: R$ ' + Number($('Gerar PDF').first().json.valor_total).toLocaleString('pt-BR',{minimumFractionDigits:2}) + '. Vou te enviar o PDF com o desenho e as condições de pagamento agora.' }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1376,
+        2752
+      ],
+      "id": "2103e45b-cb83-4986-bebc-fbf0fe359415",
+      "name": "Enviar Texto Z-API"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/SEU_ZAPI_INSTANCE_ID/token/SEU_ZAPI_TOKEN/send-document/pdf",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "SEU_ZAPI_CLIENT_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Montar Dados').first().json.telefone, document: 'data:application/pdf;base64,' + $('Gerar PDF').first().json.pdf_base64, fileName: $('Montar Dados').first().json.protocolo }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1152,
+        2752
+      ],
+      "id": "e6ecc6bb-fc28-4218-b0eb-43a3900dd631",
+      "name": "Enviar PDF Z-API"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ok:true, protocolo: $('Montar Dados').first().json.protocolo, valor_total: $('Gerar PDF').first().json.valor_total}) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -944,
+        2752
+      ],
+      "id": "bd2e820f-bb91-441d-863a-5b22dffd628d",
+      "name": "Responder OK"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/SEU_ZAPI_INSTANCE_ID/token/SEU_ZAPI_TOKEN/send-text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "SEU_ZAPI_CLIENT_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Montar Dados').first().json.telefone, message: 'Em breve um vendedor entra em contato pra tirar as dúvidas e seguir com o seu projeto.' }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -720,
+        2752
+      ],
+      "id": "ea0d22b1-a638-46ed-bb98-9ddb274e8467",
+      "name": "Aguarde Cliente",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "v1",
+              "name": "vendedor1",
+              "value": "55DDD_NUMERO_VENDEDOR1",
+              "type": "string"
+            },
+            {
+              "id": "v2",
+              "name": "vendedor2",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -496,
+        2752
+      ],
+      "id": "8470c857-6791-442a-bd96-e6c988486975",
+      "name": "Config Vendedores"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/SEU_ZAPI_INSTANCE_ID/token/SEU_ZAPI_TOKEN/send-text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "SEU_ZAPI_CLIENT_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Config Vendedores').first().json.vendedor1, message: '\\ud83d\\udd14 NOVO ORÇAMENTO PELO SISTEMA (IA)\\n\\nCliente: ' + ($('Montar Dados').first().json.nome_lead || 'não informado') + '\\nWhatsApp: ' + (String($('Montar Dados').first().json.telefone).includes('@lid') ? '(número não capturado)' : $('Montar Dados').first().json.telefone_wa) + '\\nProtocolo: ' + $('Montar Dados').first().json.protocolo + '\\nTotal estimado à vista: R$ ' + Number($('Gerar PDF').first().json.valor_total).toLocaleString('pt-BR',{minimumFractionDigits:2}) + '\\n\\nItens:\\n' + ($('Gerar PDF').first().json.itens||[]).map(function(i){return '\\u2022 ' + i.produto + (i.detalhe ? ' (' + i.detalhe + ')' : '') + ' · ' + i.qtd + ' ' + i.un + ' = ' + (i.valor != null ? 'R$ ' + Number(i.valor).toLocaleString('pt-BR',{minimumFractionDigits:2}) : 'consultar');}).join('\\n') + (($('Gerar PDF').first().json.frete) ? '\\n\\u2022 Frete Fibrapool = R$ ' + Number($('Gerar PDF').first().json.frete.valor).toLocaleString('pt-BR',{minimumFractionDigits:2}) : '') + '\\n\\nSegue o PDF do orçamento abaixo.' }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -272,
+        2752
+      ],
+      "id": "73e9ea12-6df5-452b-8ece-fc1ae5eac437",
+      "name": "Aviso V1 Texto",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/SEU_ZAPI_INSTANCE_ID/token/SEU_ZAPI_TOKEN/send-document/pdf",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "SEU_ZAPI_CLIENT_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Config Vendedores').first().json.vendedor1, document: 'data:application/pdf;base64,' + $('Gerar PDF').first().json.pdf_base64, fileName: $('Montar Dados').first().json.protocolo }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -48,
+        2752
+      ],
+      "id": "07625c8f-d718-416b-bdaa-6221b67138e5",
+      "name": "Aviso V1 PDF",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/SEU_ZAPI_INSTANCE_ID/token/SEU_ZAPI_TOKEN/send-text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "SEU_ZAPI_CLIENT_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Config Vendedores').first().json.vendedor2, message: '\\ud83d\\udd14 NOVO ORÇAMENTO PELO SISTEMA (IA)\\n\\nCliente: ' + ($('Montar Dados').first().json.nome_lead || 'não informado') + '\\nWhatsApp: ' + (String($('Montar Dados').first().json.telefone).includes('@lid') ? '(número não capturado)' : $('Montar Dados').first().json.telefone_wa) + '\\nProtocolo: ' + $('Montar Dados').first().json.protocolo + '\\nTotal estimado à vista: R$ ' + Number($('Gerar PDF').first().json.valor_total).toLocaleString('pt-BR',{minimumFractionDigits:2}) + '\\n\\nItens:\\n' + ($('Gerar PDF').first().json.itens||[]).map(function(i){return '\\u2022 ' + i.produto + (i.detalhe ? ' (' + i.detalhe + ')' : '') + ' · ' + i.qtd + ' ' + i.un + ' = ' + (i.valor != null ? 'R$ ' + Number(i.valor).toLocaleString('pt-BR',{minimumFractionDigits:2}) : 'consultar');}).join('\\n') + (($('Gerar PDF').first().json.frete) ? '\\n\\u2022 Frete Fibrapool = R$ ' + Number($('Gerar PDF').first().json.frete.valor).toLocaleString('pt-BR',{minimumFractionDigits:2}) : '') + '\\n\\nSegue o PDF do orçamento abaixo.' }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        176,
+        2752
+      ],
+      "id": "c8acaa10-0fb9-46e8-b74a-86d3defe4067",
+      "name": "Aviso V2 Texto",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/SEU_ZAPI_INSTANCE_ID/token/SEU_ZAPI_TOKEN/send-document/pdf",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "SEU_ZAPI_CLIENT_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Config Vendedores').first().json.vendedor2, document: 'data:application/pdf;base64,' + $('Gerar PDF').first().json.pdf_base64, fileName: $('Montar Dados').first().json.protocolo }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        2752
+      ],
+      "id": "9944af48-abed-4b2e-8f6a-77cfd0d1bf25",
+      "name": "Aviso V2 PDF",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/SEU_ZAPI_INSTANCE_ID/token/SEU_ZAPI_TOKEN/send-text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "SEU_ZAPI_CLIENT_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Config Grupo').first().json.grupo_orcamentos, message: '\\ud83d\\udd14 NOVO ORÇAMENTO PELO SISTEMA (IA)\\n\\nCliente: ' + ($('Montar Dados').first().json.nome_lead || 'não informado') + '\\nWhatsApp: ' + (String($('Montar Dados').first().json.telefone).includes('@lid') ? '(número não capturado)' : $('Montar Dados').first().json.telefone_wa) + '\\nProtocolo: ' + $('Montar Dados').first().json.protocolo + '\\nTotal estimado à vista: R$ ' + Number($('Gerar PDF').first().json.valor_total).toLocaleString('pt-BR',{minimumFractionDigits:2}) + '\\n\\nItens:\\n' + ($('Gerar PDF').first().json.itens||[]).map(function(i){return '\\u2022 ' + i.produto + (i.detalhe ? ' (' + i.detalhe + ')' : '') + ' · ' + i.qtd + ' ' + i.un + ' = ' + (i.valor != null ? 'R$ ' + Number(i.valor).toLocaleString('pt-BR',{minimumFractionDigits:2}) : 'consultar');}).join('\\n') + (($('Gerar PDF').first().json.frete) ? '\\n\\u2022 Frete Fibrapool = R$ ' + Number($('Gerar PDF').first().json.frete.valor).toLocaleString('pt-BR',{minimumFractionDigits:2}) : '') + '\\n\\nSegue o PDF do orçamento abaixo.' }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        624,
+        2752
+      ],
+      "id": "2d65652e-21af-4cc6-a1a2-74f542eaa04e",
+      "name": "Grupo Orçamentos Texto"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/SEU_ZAPI_INSTANCE_ID/token/SEU_ZAPI_TOKEN/send-document/pdf",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "SEU_ZAPI_CLIENT_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Config Grupo').first().json.grupo_orcamentos, document: 'data:application/pdf;base64,' + $('Gerar PDF').first().json.pdf_base64, fileName: $('Montar Dados').first().json.protocolo }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        848,
+        2752
+      ],
+      "id": "4b15a9c7-00f6-45e1-bef8-814221749dd4",
+      "name": "Grupo Orçamentos PDF"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "g1",
+              "name": "grupo_orcamentos",
+              "value": "SEU_GRUPO_ALERTA_ATENDIMENTO-group",
+              "type": "string"
+            },
+            {
+              "id": "g2",
+              "name": "grupo_acompanhamento",
+              "value": "SEU_GRUPO_ACOMPANHAMENTO-group",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        512,
+        2592
+      ],
+      "id": "60d05964-1258-4dbc-9e13-0889eee704ce",
+      "name": "Config Grupo"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/SEU_ZAPI_INSTANCE_ID/token/SEU_ZAPI_TOKEN/send-text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "SEU_ZAPI_CLIENT_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Config Grupo').first().json.grupo_acompanhamento, message: '\\ud83d\\udd14 NOVO ORÇAMENTO PELO SISTEMA (IA)\\n\\nCliente: ' + ($('Montar Dados').first().json.nome_lead || 'não informado') + '\\nWhatsApp: ' + (String($('Montar Dados').first().json.telefone).includes('@lid') ? '(número não capturado)' : $('Montar Dados').first().json.telefone_wa) + '\\nProtocolo: ' + $('Montar Dados').first().json.protocolo + '\\nTotal estimado à vista: R$ ' + Number($('Gerar PDF').first().json.valor_total).toLocaleString('pt-BR',{minimumFractionDigits:2}) + '\\n\\nItens:\\n' + ($('Gerar PDF').first().json.itens||[]).map(function(i){return '\\u2022 ' + i.produto + (i.detalhe ? ' (' + i.detalhe + ')' : '') + ' · ' + i.qtd + ' ' + i.un + ' = ' + (i.valor != null ? 'R$ ' + Number(i.valor).toLocaleString('pt-BR',{minimumFractionDigits:2}) : 'consultar');}).join('\\n') + (($('Gerar PDF').first().json.frete) ? '\\n\\u2022 Frete Fibrapool = R$ ' + Number($('Gerar PDF').first().json.frete.valor).toLocaleString('pt-BR',{minimumFractionDigits:2}) : '') + '\\n\\nSegue o PDF do orçamento abaixo.' }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1072,
+        2752
+      ],
+      "id": "92be7ea1-f6df-4b79-839d-8b1cd67158a5",
+      "name": "Acompanhamento Orçamento Texto",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/SEU_ZAPI_INSTANCE_ID/token/SEU_ZAPI_TOKEN/send-document/pdf",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "SEU_ZAPI_CLIENT_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $('Config Grupo').first().json.grupo_acompanhamento, document: 'data:application/pdf;base64,' + $('Gerar PDF').first().json.pdf_base64, fileName: $('Montar Dados').first().json.protocolo }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1296,
+        2752
+      ],
+      "id": "25d2eae3-c48c-4b9e-9583-eb4fbda691c1",
+      "name": "Acompanhamento Orçamento PDF",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "79a373f9-6eca-42d5-99d2-b8631816ab84",
+      "name": "Marcar Token Usado",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        -1600,
+        2932
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "TROCAR",
+          "name": "BH Piscinas Postgres"
+        }
+      },
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE link_tokens SET usado = true WHERE token = '{{ $('Montar Dados').first().json.token }}';",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Orçamento": {
+      "main": [
+        [
+          {
+            "node": "Buscar Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Token": {
+      "main": [
+        [
+          {
+            "node": "Token Válido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token Válido?": {
+      "main": [
+        [
+          {
+            "node": "Montar Dados",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder Token Inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar Dados": {
+      "main": [
+        [
+          {
+            "node": "Gerar PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gerar PDF": {
+      "main": [
+        [
+          {
+            "node": "Marcar Token Usado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salvar Orçamento": {
+      "main": [
+        [
+          {
+            "node": "Enviar Texto Z-API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar Texto Z-API": {
+      "main": [
+        [
+          {
+            "node": "Enviar PDF Z-API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar PDF Z-API": {
+      "main": [
+        [
+          {
+            "node": "Responder OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder OK": {
+      "main": [
+        [
+          {
+            "node": "Aguarde Cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aguarde Cliente": {
+      "main": [
+        [
+          {
+            "node": "Config Vendedores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config Vendedores": {
+      "main": [
+        [
+          {
+            "node": "Aviso V1 Texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aviso V1 Texto": {
+      "main": [
+        [
+          {
+            "node": "Aviso V1 PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aviso V1 PDF": {
+      "main": [
+        [
+          {
+            "node": "Aviso V2 Texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aviso V2 Texto": {
+      "main": [
+        [
+          {
+            "node": "Aviso V2 PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aviso V2 PDF": {
+      "main": [
+        [
+          {
+            "node": "Config Grupo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grupo Orçamentos Texto": {
+      "main": [
+        [
+          {
+            "node": "Grupo Orçamentos PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grupo Orçamentos PDF": {
+      "main": [
+        [
+          {
+            "node": "Acompanhamento Orçamento Texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acompanhamento Orçamento Texto": {
+      "main": [
+        [
+          {
+            "node": "Acompanhamento Orçamento PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config Grupo": {
+      "main": [
+        [
+          {
+            "node": "Grupo Orçamentos Texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar Token Usado": {
+      "main": [
+        [
+          {
+            "node": "Salvar Orçamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "tags": []
+}
