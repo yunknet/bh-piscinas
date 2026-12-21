@@ -92,6 +92,8 @@ A = renomear(A, {
   'Enviar Grupo Vendedores1': 'Enviar Grupo Acompanhamento', 'Enviar Aviso Áudio Guilherme': 'Enviar Aviso Áudio (Acompanhamento)',
 });
 
+no(A, 'gerar_link_orcamento').parameters.url = 'http://localhost:3006/token'; // 3005 é do projeto base
+
 // --- prompts ---
 no(A, 'AI Agent').parameters.options.systemMessage = '=' + prompt('agente-bh-piscinas.md');
 no(A, 'AI Agent1').parameters.options.systemMessage = '=' + prompt('formatador.md');
@@ -165,6 +167,7 @@ const wb = no(B, 'Webhook Orçamento');
 wb.parameters.path = 'orcamento-bh-piscinas'; wb.parameters.options.allowedOrigins = P.site;
 // o site manda frete_km; vai junto para o /pdf (o serviço recalcula tudo)
 no(B, 'Montar Dados').parameters.assignments.assignments.push({ id: 'a7', name: 'frete_km', value: "={{ Number($('Webhook Orçamento').first().json.body.frete_km) || 0 }}", type: 'number' });
+no(B, 'Gerar PDF').parameters.url = 'http://localhost:3006/pdf';
 no(B, 'Gerar PDF').parameters.jsonBody = '={{ JSON.stringify({ itens: $json.itens, protocolo: $json.protocolo, frete_km: $json.frete_km }) }}';
 // Salvar: 1 SQL por nó (lição do projeto) -> separa UPDATE do token e INSERT do orçamento; itens = recalculados pelo servidor
 const salvar = no(B, 'Salvar Orçamento');

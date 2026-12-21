@@ -1,6 +1,6 @@
 /* =====================================================================
    Serviço de PDF de Orçamento — BH Piscinas e Spa
-   Mesmo papel do pdf-service da Pontual (porta 3005), chamado pelo n8n:
+   Mesmo papel do pdf-service da Pontual (lá porta 3005, aqui 3006), chamado pelo n8n:
      POST /token  {telefone, nome}            -> {token, url}
          (ferramenta gerar_link_orcamento do agente de IA)
      POST /pdf    {itens, protocolo, frete_km} -> {valor_total, itens, totais, frete, sob_consulta, pdf_base64}
@@ -20,7 +20,7 @@ const { buildHTML, gerarPDF } = require('./src/documento');
 
 const RAW = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'data', 'catalogo.json'), 'utf8'));
 const CAT = Motor.montarCatalogo(RAW);
-const PORT = Number(process.env.PORT || 3005);
+const PORT = Number(process.env.PORT || 3006);
 const SITE_URL = (process.env.SITE_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
 const TOKEN_HORAS = Number(process.env.TOKEN_HORAS || 24);
 const SERVIR_SITE = process.env.SERVIR_SITE !== 'false';

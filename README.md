@@ -56,8 +56,8 @@ O preço que o site mostra é só prévia: o `/pdf` recalcula tudo pelo catálog
 ```bash
 npm install
 npm test                      # 12 testes do motor
-DEV_WEBHOOK=1 npm start       # http://localhost:3005
-curl -X POST localhost:3005/token -H "Content-Type: application/json" -d '{"telefone":"5531999990000","nome":"Maria"}'
+DEV_WEBHOOK=1 npm start       # http://localhost:3006
+curl -X POST localhost:3006/token -H "Content-Type: application/json" -d '{"telefone":"5531999990000","nome":"Maria"}'
 ```
 Abra a `url` devolvida. Com `DEV_WEBHOOK=1` o serviço imita o fluxo "Receber Orçamento"
 e grava o PDF em `data/pdfs/PROTOCOLO.pdf` (abre em `/dev/pdf/PROTOCOLO.pdf`).
@@ -66,7 +66,7 @@ O PDF usa o Chrome/Edge da máquina (ou `CHROME_PATH`).
 ## Colocar no ar (receita da Pontual)
 
 1. **Banco:** crie o banco e o usuário e rode `db/schema.sql` (os comandos estão no topo do arquivo).
-2. **Serviço:** `cp .env.example .env`, preencha e rode `node pdf-service.js` (porta 3005, igual à Pontual).
+2. **Serviço:** `cp .env.example .env`, preencha e rode `node pdf-service.js` (porta 3006; a 3005 é a da Pontual, para rodarem na mesma VPS).
    Ou `docker compose up -d`.
 3. **Site:** sirva a pasta `public/` no nginx (ou deixe o serviço servir, `SERVIR_SITE=true`).
    Em `public/config.js` coloque o webhook do n8n e o WhatsApp da loja.
@@ -76,7 +76,7 @@ O PDF usa o Chrome/Edge da máquina (ou `CHROME_PATH`).
    - troque os grupos `SEU_GRUPO_ALERTA_ATENDIMENTO-group`, `SEU_GRUPO_LEAD_ESFRIANDO-group`,
      `SEU_GRUPO_ACOMPANHAMENTO-group` e os números `55DDD_NUMERO_*` (vendedores, suporte, técnico, alertas);
    - troque `https://SEU-SITE-DE-ORCAMENTO` pela URL do site;
-   - o nó `gerar_link_orcamento` chama `http://localhost:3005/token` (n8n e serviço na mesma VPS);
+   - o nó `gerar_link_orcamento` chama `http://localhost:3006/token` (n8n e serviço na mesma VPS);
    - aponte o webhook do Z-API para o caminho `bh-piscinas-whatsapp`;
    - ElevenLabs (resposta em áudio) está com placeholder: sem chave, o fluxo cai para texto sozinho.
 

@@ -14,7 +14,7 @@ services:
     environment:
       DATABASE_URL: postgres://bhpiscinas:${PG_PASSWORD:-troque-esta-senha}@db:5432/n8n_bh_piscinas
     ports:
-      - "3005:3005"
+      - "3006:3006"
     depends_on: [db]
 volumes:
   pgdata:
