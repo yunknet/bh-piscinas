@@ -1,6 +1,6 @@
 /* Gera n8n-local/ (FORA do git) com a Z-API e a credencial OpenAI do fluxo de origem.
    Telefones e grupos da origem NÃO são copiados: são pessoas de outra empresa.
-   Uso: node scripts/preencher-credenciais.js "<fluxo principal de origem>.json" */
+   Uso: node scripts/preencher-credenciais.js "<fluxo principal de origem>.json" [idPostgres nomePostgres] */
 const fs = require('fs'), path = require('path');
 const src = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), txt = JSON.stringify(src);
 const inst = txt.match(/instances\/([A-Z0-9]+)\/token\/([A-Z0-9]+)/);
@@ -14,6 +14,7 @@ for (const nome of ['01-atendimento-ia.json', '02-receber-orcamento.json']) {
     .replaceAll('SEU_ZAPI_INSTANCE_ID', inst[1]).replaceAll('SEU_ZAPI_TOKEN', inst[2]).replaceAll('SEU_ZAPI_CLIENT_TOKEN', client[1]));
   for (const n of f.nodes) {
     if (n.credentials && n.credentials.openAiApi) n.credentials.openAiApi = openai;
+    if (process.argv[4] && n.credentials && n.credentials.postgres) n.credentials.postgres = { id: process.argv[3], name: process.argv[4] };
     // aviso com destino ainda não preenchido não pode derrubar o atendimento
     if (n.type === 'n8n-nodes-base.httpRequest' && /send-(text|document)/.test(n.parameters.url || '') && /55DDD|SEU_GRUPO|Config (Grupo|Vendedores)/.test(JSON.stringify(n.parameters))) n.onError = 'continueRegularOutput';
     if (n.name === 'Webhook Orçamento') n.parameters.options.allowedOrigins = '*'; // teste: site ainda sem domínio
