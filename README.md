@@ -119,4 +119,4 @@ No grupo de alerta, responder a mensagem com **assumi** trava a IA para aquele c
 8. **Panfleto (opcional):** o fluxo aceita `[[PANFLETO]]` com `public/panfleto.jpg`; o prompt atual não usa.
 9. **Follow-up escalonado** (avisos de 5 min, 4 h, 24 h e 48 h): as colunas existem no banco, mas o fluxo
    agendado que envia esses avisos não veio no material da base e precisa ser clonado à parte.
-10. `db/schema.sql` foi reconstruído a partir do SQL dos nós e ainda **não foi rodado num Postgres**.
+10. `db/schema.sql` foi testado num Postgres embutido (PGlite) com todas as consultas dos dois fluxos. Falta rodar no banco da VPS.

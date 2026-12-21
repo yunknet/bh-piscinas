@@ -163,3 +163,11 @@ CREATE TABLE IF NOT EXISTS orcamentos (
   criado_em    timestamptz   NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_orcamentos_telefone ON orcamentos (telefone);
+
+-- ---------------------------------------------------------------------
+-- 8. Fuso do banco em UTC: o nó "Vendedora Já Respondeu?" compara horários em UTC.
+--    Vale para as próximas conexões.
+-- ---------------------------------------------------------------------
+DO $$ BEGIN
+  EXECUTE format('ALTER DATABASE %I SET timezone TO %L', current_database(), 'UTC');
+END $$;
