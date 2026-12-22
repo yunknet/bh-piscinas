@@ -11,7 +11,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const f2 = n => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmtQtd = (q, un) => (un === 'un' ? q : f2(q)) + ' ' + un;
 
-const LOGO = `<svg width="42" height="42" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0a5f8a"/><path d="M8 36c6-5 10-5 16 0s10 5 16 0 10-5 16 0v12a24 24 0 0 1-48 0z" fill="#29c4e8"/><path d="M8 44c6-5 10-5 16 0s10 5 16 0 10-5 16 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/><circle cx="44" cy="20" r="6" fill="#ffd166"/></svg>`;
+const LOGO = require('fs').readFileSync(require('path').join(__dirname, '../public/img/marca.svg'), 'utf8').replace('<svg ', '<svg height="42" ');
 
 /* desenho de um item: modelo Fibrapool (medidas do nome) ou item por área (medidas do cliente) */
 function desenhoItem(l) {
@@ -55,17 +55,17 @@ function buildHTML(orc, r, condicoesLabels) {
    *{box-sizing:border-box;margin:0}
    @page{size:A4;margin:14mm}
    body{font-family:Arial,Helvetica,sans-serif;color:#182a30;font-size:12px}
-   .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0a8fc2;padding-bottom:12px;margin-bottom:16px}
+   .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0d2b4e;padding-bottom:12px;margin-bottom:16px}
    .brand{display:flex;align-items:center;gap:10px}
-   .brand .l1{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#0a8fc2}
+   .brand .l1{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#0d2b4e}
    .brand .l2{font-size:17px;font-weight:800;letter-spacing:.02em}
-   .brand .l2 b{color:#0a8fc2}
-   .doc{text-align:right}.doc h1{font-size:16px;color:#0a8fc2}.doc span{font-size:11px;color:#5a6f77;display:block}
+   .brand .l2 b{color:#0d2b4e}
+   .doc{text-align:right}.doc h1{font-size:16px;color:#0d2b4e}.doc span{font-size:11px;color:#5a6f77;display:block}
    .item{border:1px solid #dbe6ea;border-radius:8px;padding:12px;margin-bottom:14px;page-break-inside:avoid}
    .ihd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-   .ihd .idx{width:22px;height:22px;border-radius:50%;background:#0a8fc2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none}
+   .ihd .idx{width:22px;height:22px;border-radius:50%;background:#0d2b4e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none}
    .ihd b{font-size:14px}.ihd .meta{display:block;color:#5a6f77;font-size:11px}
-   .ihd .ival{margin-left:auto;font-weight:700;color:#0a8fc2;font-size:14px;white-space:nowrap}
+   .ihd .ival{margin-left:auto;font-weight:700;color:#0d2b4e;font-size:14px;white-space:nowrap}
    .draw{border:1px solid #eef3f5;border-radius:6px;background:#fff;padding:6px;margin-bottom:8px}
    table{width:100%;border-collapse:collapse;font-size:11.5px}
    th,td{padding:5px 8px;border-bottom:1px solid #eef3f5;text-align:left}

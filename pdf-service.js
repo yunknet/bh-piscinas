@@ -86,13 +86,13 @@ async function devWebhook(body) {
 }
 
 /* ================= servidor ================= */
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' };
 function estatico(req, res) {
   const base = req.url.startsWith('/dev/pdf/') ? path.join(__dirname, 'data', 'pdfs') : path.join(__dirname, 'public');
   const rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/dev\/pdf\//, '/');
   const alvo = path.normalize(path.join(base, rel === '/' ? 'index.html' : rel));
   if (!alvo.startsWith(base) || !fs.existsSync(alvo) || fs.statSync(alvo).isDirectory()) { res.writeHead(404); return res.end('not found'); }
-  res.writeHead(200, { 'Content-Type': TIPOS[path.extname(alvo)] || 'application/octet-stream' });
+  res.writeHead(200, { 'Content-Type': TIPOS[path.extname(alvo)] || 'application/octet-stream', 'Cache-Control': alvo.endsWith('.webp') ? 'public, max-age=604800' : 'no-cache' });
   fs.createReadStream(alvo).pipe(res);
 }
 function parseBody(req) { return new Promise((ok, no) => { let b = ''; req.on('data', c => { b += c; if (b.length > 1e6) req.destroy(); }); req.on('end', () => { try { ok(JSON.parse(b || '{}')); } catch (e) { no(e); } }); }); }
