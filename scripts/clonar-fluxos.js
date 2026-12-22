@@ -97,6 +97,9 @@ no(A, 'gerar_link_orcamento').parameters.url = 'http://localhost:3006/token'; //
 // tipo explícito do parâmetro (Postgres não infere dentro de jsonb_build_object)
 for (const n of A.nodes) if (n.parameters.query) n.parameters.query = n.parameters.query.replace("'content', $1,", "'content', $1::text,");
 
+// áudio com link: manda o link separado + o áudio; sem repetir a resposta em texto (evita link duplicado)
+A.connections['Resposta tem link?'].main[0] = A.connections['Resposta tem link?'].main[0].filter(c => c.node !== 'Deletar Debounce Processing');
+
 // --- prompts ---
 no(A, 'AI Agent').parameters.options.systemMessage = '=' + prompt('agente-bh-piscinas.md');
 no(A, 'AI Agent1').parameters.options.systemMessage = '=' + prompt('formatador.md');

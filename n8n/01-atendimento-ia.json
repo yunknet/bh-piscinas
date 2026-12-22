@@ -35,7 +35,7 @@
         -92784,
         111200
       ],
-      "id": "af9e1e3c-815a-48ae-95e5-d2824c6553d2",
+      "id": "83220a4f-7240-43bf-a65f-3f25d18c0b25",
       "name": "envio trava1",
       "retryOnFail": true,
       "waitBetweenTries": 2000
@@ -68,7 +68,7 @@
         },
         "options": {}
       },
-      "id": "4e36c416-c96b-4f8a-90cd-c684a83fcd85",
+      "id": "70f8c0f5-63d2-44ab-a85f-59a7ff893d25",
       "name": "Alerta vendedora2",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -107,7 +107,7 @@
         },
         "options": {}
       },
-      "id": "93b9956a-1765-4a91-9617-e11b2688905a",
+      "id": "c772646e-cefa-4be7-b7fa-6911bbd141f1",
       "name": "Alerta vendedora3",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -149,7 +149,7 @@
         -92896,
         111360
       ],
-      "id": "442662d3-ca26-492b-85ec-456d9320d320",
+      "id": "2f17f74b-37cb-4cef-8e59-2f82090782bc",
       "name": "Contém Palavra Jurídica?1"
     },
     {
@@ -172,7 +172,7 @@
         -93824,
         112368
       ],
-      "id": "0799756b-9025-4610-9f6a-c28095962f38",
+      "id": "b94ff632-b53b-439a-baa5-e2cabe4d2fce",
       "name": "Erro"
     },
     {
@@ -193,7 +193,7 @@
         -89472,
         112096
       ],
-      "id": "8ef946cf-dde8-4970-8abb-01d3ff75763c",
+      "id": "2cd927ef-41dd-4b44-89c8-45f13816a822",
       "name": "OpenAI Chat Model",
       "credentials": {
         "openAiApi": {
@@ -340,7 +340,7 @@
         -94096,
         111840
       ],
-      "id": "1764732b-477a-4996-95e7-97c08e4b5605",
+      "id": "bd49d20b-36f4-4772-b4aa-9eb33d6e52b0",
       "name": "TipoDeMsg"
     },
     {
@@ -363,7 +363,7 @@
         -93648,
         112224
       ],
-      "id": "a4a67aaa-4a91-4c62-9e7c-3379cb2d2b92",
+      "id": "43cef661-c31f-4717-ac7f-f244b5bbfb1c",
       "name": "TextoMegaAPI"
     },
     {
@@ -386,7 +386,7 @@
         -93872,
         111488
       ],
-      "id": "e8ab9763-5d0e-4af5-8692-ac920b3fbf3a",
+      "id": "0893b1b8-a8d3-459e-a429-37f33469ac42",
       "name": "ConversaMegaAPI"
     },
     {
@@ -400,7 +400,7 @@
         -93664,
         111648
       ],
-      "id": "8abbcfe7-3ce7-4976-9015-28c187ed3133",
+      "id": "7c66e652-eb76-4e5b-a7c0-e63f5697e38b",
       "name": "Audio",
       "retryOnFail": true,
       "waitBetweenTries": 2000
@@ -416,7 +416,7 @@
         -93664,
         111840
       ],
-      "id": "b36e69da-8c73-4c7d-b556-a8c2223174b1",
+      "id": "c0f3bd9a-9f7f-4394-ada0-c645e90f75ee",
       "name": "Imagem",
       "retryOnFail": true,
       "waitBetweenTries": 2000
@@ -432,7 +432,7 @@
         -93664,
         112032
       ],
-      "id": "43feb65a-a46f-4cf0-ad6e-81c209f42873",
+      "id": "8c895fcc-c2d2-4b4a-8b58-fffc9dc31c87",
       "name": "PDF",
       "retryOnFail": true,
       "waitBetweenTries": 2000
@@ -448,7 +448,7 @@
         -93440,
         112032
       ],
-      "id": "7c642337-2647-4155-97c0-e4e9291d2d5f",
+      "id": "60c1304f-4bd7-45c5-a11c-20c0de7eb2ca",
       "name": "ExtrairDados"
     },
     {
@@ -465,7 +465,7 @@
         -93440,
         111648
       ],
-      "id": "94b83612-7f4e-44dc-bd6d-063a16610f9e",
+      "id": "d5bb4115-489c-4085-9e8d-1f560c3cf017",
       "name": "Transcrever",
       "credentials": {
         "openAiApi": {
@@ -494,7 +494,7 @@
         -93440,
         111840
       ],
-      "id": "32802bb0-8c26-49ed-aa41-d313c4d9e964",
+      "id": "d030bdd9-7747-4f89-8865-9c3fd10c06e7",
       "name": "Analisar",
       "credentials": {
         "openAiApi": {
@@ -513,7 +513,7 @@
         -96128,
         110976
       ],
-      "id": "ca1981a2-9b49-46d7-bb23-8f90863a3dff",
+      "id": "363a4d07-af92-4a66-be90-259cba65cde9",
       "name": "Code"
     },
     {
@@ -532,7 +532,7 @@
         -89056,
         112128
       ],
-      "id": "c6fe1ed5-4edc-49be-b91a-c832aaf7f23d",
+      "id": "109c9ea5-dd15-421d-a8e1-c38a244912e2",
       "name": "gerar_link_orcamento",
       "retryOnFail": true
     },
@@ -546,7 +546,7 @@
         -93216,
         111776
       ],
-      "id": "a7d3d78e-8111-45a6-8574-80e968df466b",
+      "id": "ab844a81-66e4-4421-adca-4a4fd3698a02",
       "name": "Extrair e Validar Dados"
     },
     {
@@ -561,9 +561,9 @@
         -97904,
         111696
       ],
-      "id": "e5f4dfd2-5b36-4fd7-8b57-226c7fe4c9ed",
+      "id": "7d1bf048-54fa-464b-82fe-bd24e3813767",
       "name": "Webhook2",
-      "webhookId": "db4f3c44-b32b-4a4e-81cc-115e9279aec5"
+      "webhookId": "28b00255-6468-494b-9edf-936a6ffac257"
     },
     {
       "parameters": {
@@ -575,7 +575,7 @@
         -91424,
         111728
       ],
-      "id": "ab180cd3-0163-4225-9b92-112109162318",
+      "id": "6b1f51e8-78ca-48f7-b5e1-bb611ca0bd75",
       "name": "Code1"
     },
     {
@@ -590,7 +590,7 @@
         -89200,
         112112
       ],
-      "id": "a6505786-880c-4eed-b6ba-42e32868c313",
+      "id": "b55597fb-b45f-497a-9aee-c260d309ecbc",
       "name": "Postgres Chat Memory",
       "credentials": {
         "postgres": {
@@ -613,7 +613,7 @@
         -86128,
         110800
       ],
-      "id": "81e50cb5-b126-403c-ba9a-a16d50cfb58b",
+      "id": "ba453ab4-25a3-482c-b8ab-768730faf4c5",
       "name": "AI Agent1"
     },
     {
@@ -632,7 +632,7 @@
         -86176,
         111024
       ],
-      "id": "c8576674-0acd-4fd5-b26d-99bed93f4588",
+      "id": "839d410f-a869-4b47-bf31-32c4a97fd80a",
       "name": "OpenAI Chat Model3",
       "credentials": {
         "openAiApi": {
@@ -655,7 +655,7 @@
         -89360,
         111872
       ],
-      "id": "805233f1-96d4-4685-aaa7-212ea695bf2c",
+      "id": "ad7f3ccd-20ca-4cf9-b9aa-ebe8f18f9632",
       "name": "AI Agent",
       "retryOnFail": false,
       "executeOnce": true,
@@ -671,7 +671,7 @@
         -85840,
         110608
       ],
-      "id": "8688a72f-6383-466e-9a73-08be858c7fc2",
+      "id": "f48ff9fe-9712-48ff-90d8-2c1fae5a7f1e",
       "name": "Picotador (Code)"
     },
     {
@@ -684,7 +684,7 @@
         -85616,
         110608
       ],
-      "id": "707de4f8-d528-4f84-81af-fa3d229ed060",
+      "id": "4b654679-05d1-4882-8f77-61ed5b1f6689",
       "name": "Loop Mensagens"
     },
     {
@@ -721,7 +721,7 @@
         -85232,
         110624
       ],
-      "id": "97725c4a-e480-41af-bfe7-f53c73b911f4",
+      "id": "7775c508-509e-4b76-891d-e501544120c1",
       "name": "Envio Fragmentado",
       "retryOnFail": true,
       "waitBetweenTries": 2000
@@ -736,9 +736,9 @@
         -85392,
         110624
       ],
-      "id": "588e1dcf-c44c-49f1-89bd-36889ccdc576",
+      "id": "097cd6b3-bfd6-467b-8037-9d801b85cb4a",
       "name": "Delay entre mensagens",
-      "webhookId": "2a3d832b-b52c-4775-be4c-9af513952b42"
+      "webhookId": "41efc3a9-7589-48a6-847f-6dfceac394ae"
     },
     {
       "parameters": {
@@ -774,7 +774,7 @@
         -95248,
         110960
       ],
-      "id": "159629ba-dd64-4e0a-ab79-1d776ecc4920",
+      "id": "b68a32b1-51d4-4ef7-8dd9-789b544c8558",
       "name": "envio trava",
       "retryOnFail": true,
       "waitBetweenTries": 2000
@@ -807,7 +807,7 @@
         },
         "options": {}
       },
-      "id": "76f67cb1-927a-404e-9a44-84368ad2e67b",
+      "id": "9f7c81f1-9247-4e90-a71b-5d63068ab655",
       "name": "Alerta vendedora",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -846,7 +846,7 @@
         },
         "options": {}
       },
-      "id": "8d50543c-8a1a-4016-945f-d2e509bc3509",
+      "id": "af06946f-f168-43ad-abfb-64f2d9fed13f",
       "name": "Alerta vendedora1",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -869,7 +869,7 @@
         -90976,
         111600
       ],
-      "id": "65b93871-8836-48df-ab78-e383713e5648",
+      "id": "cf5cf567-2f25-4f4e-bd5c-d42cbb48c82e",
       "name": "Verificar Humano Pós-Debounce",
       "alwaysOutputData": true,
       "credentials": {
@@ -913,7 +913,7 @@
         -93632,
         112384
       ],
-      "id": "072a2021-6e8b-4e7c-9fe6-ecdb362febaa",
+      "id": "14f3dec4-044c-47b6-84ad-e61559f8c767",
       "name": "HTTP Request1",
       "retryOnFail": true,
       "waitBetweenTries": 2000
@@ -930,7 +930,7 @@
         -91648,
         111728
       ],
-      "id": "a891253f-514a-4861-aaf7-aaacfb79c23c",
+      "id": "4c05f8a3-15ed-49d2-a197-d0eaaff751fe",
       "name": "Buscar Mensagens Debounce",
       "alwaysOutputData": false,
       "credentials": {
@@ -952,7 +952,7 @@
         -89840,
         111056
       ],
-      "id": "04ff1422-3ba0-4dcf-be7f-4af899364407",
+      "id": "8745bfa7-2e15-4827-b26c-e39ace1154ed",
       "name": "Marcar Humano Assumiu",
       "credentials": {
         "postgres": {
@@ -973,7 +973,7 @@
         -95248,
         111264
       ],
-      "id": "e441d1d8-0343-47b8-9003-9a536c9c41cb",
+      "id": "8ab712a1-2919-4793-beb8-422fa3713f67",
       "name": "Verificar Status Agente",
       "alwaysOutputData": true,
       "credentials": {
@@ -995,7 +995,7 @@
         -90640,
         111280
       ],
-      "id": "fb54fb8d-1d77-4c75-8b3e-1349386ff49c",
+      "id": "51600add-b855-48f2-b444-83c0230ceed4",
       "name": "Verificar Status Agente (Pós-Debounce)",
       "alwaysOutputData": true,
       "credentials": {
@@ -1017,7 +1017,7 @@
         -86352,
         111680
       ],
-      "id": "1fbaeb38-762b-4994-98dd-79a998f2f3ad",
+      "id": "f5fd3f89-4768-42db-8526-c7bc5d961bd0",
       "name": "Deletar Mensagens Debounce",
       "credentials": {
         "postgres": {
@@ -1038,7 +1038,7 @@
         -86784,
         110720
       ],
-      "id": "9ffe00e6-e143-4aac-825c-ef33d96f8b92",
+      "id": "8b3ac1cb-9a34-4920-a760-af2a8b1725c9",
       "name": "Deletar Debounce Processing",
       "credentials": {
         "postgres": {
@@ -1059,7 +1059,7 @@
         -92320,
         111824
       ],
-      "id": "c64b46df-91ee-401d-8854-19753a627989",
+      "id": "cde1e682-4e10-4727-a693-deb7dc34a614",
       "name": "Salvar Mensagem Debounce",
       "credentials": {
         "postgres": {
@@ -1078,9 +1078,9 @@
         -91872,
         111728
       ],
-      "id": "acf30a74-4c97-47c6-8e30-e53b7202bff2",
+      "id": "88d61b51-f979-4197-ba9f-4c377e19d37b",
       "name": "Aguardar 35s",
-      "webhookId": "0a134bd3-5929-4ec1-93b5-f45ece938ba2"
+      "webhookId": "102af9eb-c2d6-4d11-a609-e843843f2138"
     },
     {
       "parameters": {},
@@ -1090,7 +1090,7 @@
         -94096,
         112160
       ],
-      "id": "5a723523-e6f3-42a6-8575-92dab78a3108",
+      "id": "fdf0cfab-ad65-4537-ab5f-d2a715e04472",
       "name": "Ignorar - Bot Desativado"
     },
     {
@@ -1105,7 +1105,7 @@
         -90976,
         111824
       ],
-      "id": "58b2453c-d741-4d1f-a694-ffe7c2c5af5c",
+      "id": "b3717131-8d46-4a9d-a992-27095a81cec3",
       "name": "Deletar Debounce Processing (Skip)",
       "credentials": {
         "postgres": {
@@ -1126,7 +1126,7 @@
         -89744,
         111280
       ],
-      "id": "364d0581-2699-4cb4-ae5a-9aec543d5c1f",
+      "id": "951988e2-e5b2-4b63-8190-e7441cb9f6bc",
       "name": "Deletar Debounce Processing (Skip)2",
       "credentials": {
         "postgres": {
@@ -1143,7 +1143,7 @@
         -88544,
         111872
       ],
-      "id": "3b329fea-7030-40fd-aca8-b3b5cc0511bb",
+      "id": "95513bdc-9c5c-41f5-b966-a92323f5cb41",
       "name": "Saída do Agente"
     },
     {
@@ -1216,7 +1216,7 @@
         -96432,
         110992
       ],
-      "id": "826d80e3-0140-46b3-9f79-7cf03d9b5537",
+      "id": "722f5188-3005-486c-a7db-cc5c15f129c8",
       "name": "Filtrar Webhook Inválido"
     },
     {
@@ -1250,7 +1250,7 @@
         -94320,
         112032
       ],
-      "id": "e90b6a68-b45c-4f7b-86eb-a5b45e48649c",
+      "id": "ae6e907a-21b1-4e61-8c5f-bff777ddcdf5",
       "name": "Bot Está Desativado?"
     },
     {
@@ -1284,7 +1284,7 @@
         -90192,
         111280
       ],
-      "id": "f53b432f-2883-4242-bf7a-0ba796b1f8f2",
+      "id": "573efa47-5add-4778-8fcd-d93ce722d396",
       "name": "Bot Desativado ?"
     },
     {
@@ -1328,7 +1328,7 @@
         -95584,
         111136
       ],
-      "id": "c1aabe86-ec98-4531-8776-39cfa876f889",
+      "id": "e6157ec3-5185-42c9-8b90-34c34960531e",
       "name": "É Mensagem do Cliente?"
     },
     {
@@ -1361,7 +1361,7 @@
         -95360,
         111120
       ],
-      "id": "30179681-b2e7-4a99-91fb-b83b3c2999a8",
+      "id": "6c3f1c3f-9f2b-4893-ab9a-91ca8c6f5b64",
       "name": "Contém Palavra Jurídica?"
     },
     {
@@ -1407,7 +1407,7 @@
         -92544,
         111744
       ],
-      "id": "0e5470f7-d453-4b1c-b8ef-531bbb654edd",
+      "id": "d18baeea-ea7a-4670-aaba-db26def0d0ab",
       "name": "Vendedora Digitou?"
     },
     {
@@ -1441,7 +1441,7 @@
         -90752,
         111600
       ],
-      "id": "4d7017bf-adfc-4451-82fe-7dfe3f05fec8",
+      "id": "b7af3989-cbac-4598-ac24-c4db3ad70fd9",
       "name": "Humano Assumiu Pós-Debounce?"
     },
     {
@@ -1485,7 +1485,7 @@
         -89968,
         111232
       ],
-      "id": "9eb9ae14-8404-49d7-a144-0199d1a42d81",
+      "id": "c69969d5-5309-4012-a1e6-b270598b37b8",
       "name": "Vendedora Está na Conversa?"
     },
     {
@@ -1519,7 +1519,7 @@
         -91200,
         111728
       ],
-      "id": "f89d69e0-f4b3-4f67-b6b5-fc8c9c6ec4e5",
+      "id": "968f0e9d-b991-40c6-9af9-012385a824e1",
       "name": "Debounce Gerou Conteúdo?"
     },
     {
@@ -1553,7 +1553,7 @@
         -87936,
         111824
       ],
-      "id": "430f1321-bf16-4875-8126-c3a392df8c4b",
+      "id": "27149e66-24b8-4e56-969a-e2dce6f81ced",
       "name": "Cliente Enviou Áudio?"
     },
     {
@@ -1587,7 +1587,7 @@
         -92992,
         111776
       ],
-      "id": "8fe1ffda-4150-4634-9002-c12267c572de",
+      "id": "d8a9cb63-fdef-484c-b501-475ab9748239",
       "name": "Conteúdo Válido?"
     },
     {
@@ -1598,7 +1598,7 @@
         -92768,
         111936
       ],
-      "id": "2eb2520c-5b9e-4a41-b6c3-8f112c050aca",
+      "id": "c48626f5-21fb-4d17-897e-c3575a8ec28b",
       "name": "Ignorar - Conteúdo Nulo"
     },
     {
@@ -1613,7 +1613,7 @@
         -92768,
         111744
       ],
-      "id": "d579a496-227a-472d-ac77-4e2a87c2736c",
+      "id": "68717f3d-ec9e-4686-90c1-af237199249b",
       "name": "Adquirir Slot Debounce",
       "alwaysOutputData": true,
       "credentials": {
@@ -1654,7 +1654,7 @@
         -92096,
         111824
       ],
-      "id": "d6bbc342-aefc-4945-90ab-87ca21757558",
+      "id": "3255e6ac-9e72-4160-8c3c-e1a8c3b3248f",
       "name": "É a Primeira Mensagem?"
     },
     {
@@ -1665,7 +1665,7 @@
         -91872,
         111920
       ],
-      "id": "1bc7dde1-664f-4cef-b2a9-b6155f2788d3",
+      "id": "55d94aec-a418-4e5e-9b47-ebb36fcfaf51",
       "name": "Encerrar - Já Armazenado"
     },
     {
@@ -1680,7 +1680,7 @@
         -95472,
         111472
       ],
-      "id": "968a7412-c527-49ab-b64d-9131a520b623",
+      "id": "6197155e-a533-4697-9641-a1f215a026b4",
       "name": "Travar Bot - Intervenção Humana",
       "credentials": {
         "postgres": {
@@ -1703,7 +1703,7 @@
         -87712,
         111504
       ],
-      "id": "2f37b999-1c19-4484-9195-e7734900178d",
+      "id": "55e59093-38e5-4d56-813a-175f53103c67",
       "name": "Prepara Voz",
       "alwaysOutputData": true
     },
@@ -1723,7 +1723,7 @@
         -87712,
         111696
       ],
-      "id": "28107196-d368-4ce6-9309-5bec01beedb3",
+      "id": "138896f9-01dc-4264-8353-d342926fe22b",
       "name": "OpenAI Prepara Voz",
       "credentials": {
         "openAiApi": {
@@ -1760,7 +1760,7 @@
         -87120,
         111504
       ],
-      "id": "6e386767-feac-48ab-9a48-28c435c55dd5",
+      "id": "b4989488-c83e-434f-b603-df1533ee3fe1",
       "name": "ElevenLabs TTS",
       "retryOnFail": true,
       "onError": "continueErrorOutput"
@@ -1776,7 +1776,7 @@
         -86800,
         111488
       ],
-      "id": "8f752d95-0ce3-4eaa-b31f-45af6b11a645",
+      "id": "a3c4c485-8764-402a-9799-796d3c470943",
       "name": "Audio Base64",
       "onError": "continueErrorOutput"
     },
@@ -1818,7 +1818,7 @@
         -86576,
         111488
       ],
-      "id": "09dfc97b-a4be-46fb-8280-8e18c6fcd2ad",
+      "id": "7241411f-df12-4aa1-b157-9defef004503",
       "name": "Enviar Áudio WhatsApp",
       "retryOnFail": true,
       "maxTries": 5,
@@ -1836,7 +1836,7 @@
         -86352,
         111488
       ],
-      "id": "d393c6fb-6a4f-4c5a-8398-dc3835c2a7a6",
+      "id": "2a09917b-175b-4501-8227-0f8c5f2ea287",
       "name": "Deletar Debounce (Áudio)",
       "executeOnce": true,
       "credentials": {
@@ -1856,7 +1856,7 @@
         -90416,
         111280
       ],
-      "id": "8462eea6-4cff-4d08-9caf-2b43c76b1112",
+      "id": "7b00c063-fff6-4ba3-a859-d1ea05d1965b",
       "name": "Analisar Status Humano"
     },
     {
@@ -1871,7 +1871,7 @@
         -89872,
         111616
       ],
-      "id": "021fdbf9-0b01-4fb7-bde6-caa1bb5e022e",
+      "id": "519b9d68-9ef8-4be5-b39a-77982179daf8",
       "name": "Último Guarda (Postgres)",
       "alwaysOutputData": true,
       "credentials": {
@@ -1891,7 +1891,7 @@
         -89648,
         111616
       ],
-      "id": "c7fc757b-4b3a-4305-84fa-07995a60fe85",
+      "id": "97682f8c-01b8-4439-a631-4941dc3e632f",
       "name": "Avaliar Último Guarda"
     },
     {
@@ -1925,7 +1925,7 @@
         -89424,
         111616
       ],
-      "id": "ea7a6d05-d328-462a-9677-919020d54ea7",
+      "id": "12d67d41-363e-45f4-aabf-7d4cd660132e",
       "name": "Último Guarda - Bloqueado?"
     },
     {
@@ -1936,7 +1936,7 @@
         -89008,
         111616
       ],
-      "id": "f4dc42f4-ddb8-4e09-a7d8-4453bfe855b6",
+      "id": "7af77765-d1b6-47bb-81f6-4d6c98354708",
       "name": "Bloqueado - Humano Ativo"
     },
     {
@@ -1979,7 +1979,7 @@
         -95968,
         110976
       ],
-      "id": "6418b08c-124b-4522-a4bd-e5c76c321149",
+      "id": "5db59c04-8341-426c-a6a4-d68367837e4f",
       "name": "É do Grupo de Alerta?"
     },
     {
@@ -2022,7 +2022,7 @@
         -94736,
         109904
       ],
-      "id": "32963ee8-b04f-4e11-b52b-e69f0e516aa8",
+      "id": "ebe8af4d-2830-4cc2-9e37-61b6a7c0dfc2",
       "name": "É Comando Assumir?"
     },
     {
@@ -2037,7 +2037,7 @@
         -94512,
         109824
       ],
-      "id": "d0d9beba-2d60-4435-ae1c-b59a74d0a331",
+      "id": "79143f7e-9137-41bf-9c6a-5a932728c886",
       "name": "Resolver Lead do Assumi",
       "alwaysOutputData": true,
       "credentials": {
@@ -2078,7 +2078,7 @@
         -94288,
         109824
       ],
-      "id": "f6197fc5-05d8-4911-9a05-a513503aee06",
+      "id": "9f193833-5ef3-41d2-b361-7428b28dad8a",
       "name": "Lead Encontrado?"
     },
     {
@@ -2093,7 +2093,7 @@
         -94064,
         109744
       ],
-      "id": "33084339-a468-43eb-93bc-748e25c4e3dc",
+      "id": "9e4ce2a7-9395-4518-b4d1-285751a4bdae",
       "name": "Assumir Lead (Travar IA)",
       "credentials": {
         "postgres": {
@@ -2110,7 +2110,7 @@
         -93696,
         109744
       ],
-      "id": "b08a89de-673b-43df-a611-c146938a280f",
+      "id": "72518e76-a84b-46ff-a265-97abd10ab338",
       "name": "Assumi - OK"
     },
     {
@@ -2121,7 +2121,7 @@
         -94752,
         110352
       ],
-      "id": "158d4691-61a3-4355-b093-6e61bfca725a",
+      "id": "14191d86-6b58-4658-a8ed-f8da76eeb02d",
       "name": "Ignorar - Msg de Grupo"
     },
     {
@@ -2136,7 +2136,7 @@
         -94992,
         111264
       ],
-      "id": "41e14fcf-fbae-46d5-9c61-92aac3263537",
+      "id": "6492efb0-20a7-4f03-ab7a-0e81a87d6bdb",
       "name": "Buscar Estado Follow-up",
       "alwaysOutputData": true,
       "credentials": {
@@ -2156,7 +2156,7 @@
         -94768,
         111264
       ],
-      "id": "474a7e3b-b7a0-496b-8bd6-4742bcc54369",
+      "id": "3fa1977d-df88-44fb-9ea3-47726fef7dc1",
       "name": "Avaliar Follow-up"
     },
     {
@@ -2224,7 +2224,7 @@
         -94544,
         111248
       ],
-      "id": "5e84a1d8-ac74-4850-9766-bc0a3fe5855d",
+      "id": "0b6295bd-3afd-4b1d-96ce-393944ba197b",
       "name": "Rotear Follow-up"
     },
     {
@@ -2239,7 +2239,7 @@
         -94320,
         111072
       ],
-      "id": "ceaf9dd7-c06c-46c0-95b0-36ade632a711",
+      "id": "a86f0c5a-fc57-470d-8b39-76d97e6c1ea6",
       "name": "Marcar Msg Órfã",
       "credentials": {
         "postgres": {
@@ -2256,7 +2256,7 @@
         -94096,
         111072
       ],
-      "id": "69529d08-939a-4531-81e8-61bb2f09ea92",
+      "id": "0beb2a4d-1059-47ae-aa7b-4044a7595287",
       "name": "Órfã Registrada"
     },
     {
@@ -2271,7 +2271,7 @@
         -94320,
         111264
       ],
-      "id": "0d805fe2-7d50-4fd9-af2f-153fa9fd6beb",
+      "id": "8bd02948-c651-4a81-9524-5c5e89e0f2dd",
       "name": "Buscar Últimas Mensagens",
       "alwaysOutputData": true,
       "credentials": {
@@ -2315,7 +2315,7 @@
         -94096,
         111264
       ],
-      "id": "e4dcc278-a276-44b5-a77c-ccb05f7f9487",
+      "id": "a5cdf866-2d1b-4c8e-9dca-0a1379d4ec80",
       "name": "Enviar Alerta Grupo",
       "retryOnFail": true,
       "waitBetweenTries": 2000
@@ -2332,7 +2332,7 @@
         -93872,
         111264
       ],
-      "id": "b542769a-6846-445f-8d77-2f2d6e7e9c6d",
+      "id": "adb9616f-87bf-42a0-8c9d-719d731c4cb2",
       "name": "Gravar Alerta + Trava 20min",
       "credentials": {
         "postgres": {
@@ -2349,7 +2349,7 @@
         -93536,
         111264
       ],
-      "id": "4cac4bf1-c2cb-4437-b3b8-225fee8010d5",
+      "id": "28987db9-4f0b-46a3-8b0c-0b55842aabc6",
       "name": "Alerta Enviado"
     },
     {
@@ -2383,7 +2383,7 @@
         -95840,
         111152
       ],
-      "id": "becd82bd-c8e6-4696-8958-2312d6a4c113",
+      "id": "aadd3532-0a1e-4400-83b2-f5ca39e8b09c",
       "name": "grupo?"
     },
     {
@@ -2394,7 +2394,7 @@
         -95728,
         111376
       ],
-      "id": "ea055f03-af28-496e-b743-4e81142ab38c",
+      "id": "6b8057d4-75ff-4069-aae4-024fdf638714",
       "name": "morre fluxo"
     },
     {
@@ -2437,7 +2437,7 @@
         -95360,
         110448
       ],
-      "id": "b4f72291-add8-4f37-bde9-679fb135902a",
+      "id": "15697eb6-c6a9-4178-b556-6b8e8ad1fa4c",
       "name": "É Comando Vendido?"
     },
     {
@@ -2452,7 +2452,7 @@
         -95152,
         110528
       ],
-      "id": "04af79fc-494a-4f67-b3b5-48c2670dfede",
+      "id": "49ec2b8a-d23e-4aa1-9a3f-d1f87e950ab6",
       "name": "Resolver Lead do Vendido",
       "alwaysOutputData": true,
       "credentials": {
@@ -2493,7 +2493,7 @@
         -94944,
         110528
       ],
-      "id": "1740f06f-2962-4ae0-8e2f-821f025f3be8",
+      "id": "4114b0c9-6c9c-4fd7-b242-1f4279a678cf",
       "name": "Lead Vendido Encontrado?"
     },
     {
@@ -2508,7 +2508,7 @@
         -94672,
         110512
       ],
-      "id": "8ae9b317-e221-402c-a0f0-6e091cbd95df",
+      "id": "c647dadc-73fc-47a4-85ff-40f7af991771",
       "name": "Encerrar Acompanhamento (Vendido)",
       "credentials": {
         "postgres": {
@@ -2525,7 +2525,7 @@
         -94336,
         110512
       ],
-      "id": "4f663115-e0d8-42a0-87d4-c03d435df8b4",
+      "id": "4646e9e5-83a7-4ddd-9c7a-525070c84d6d",
       "name": "Vendido - OK"
     },
     {
@@ -2540,7 +2540,7 @@
         -95280,
         111472
       ],
-      "id": "413bbc70-6adf-4d2d-aed0-c513cecb647b",
+      "id": "b7fad5d6-4e6b-4973-a786-701e10686ee3",
       "name": "Travar Bot - Intervenção Humana (2)",
       "credentials": {
         "postgres": {
@@ -2561,7 +2561,7 @@
         -93872,
         109744
       ],
-      "id": "06143ed8-1814-43b6-a5d4-e8d194419df8",
+      "id": "08c2d459-eab3-44ed-b7f6-90bbebb97d44",
       "name": "Assumir Lead (Travar IA) (2)",
       "credentials": {
         "postgres": {
@@ -2582,7 +2582,7 @@
         -93696,
         111264
       ],
-      "id": "67b22bce-f561-49d9-aad1-ef1cd253e197",
+      "id": "1ac48574-96d9-46a3-aa98-681bcef46d7a",
       "name": "Gravar Alerta + Trava 20min (2)",
       "credentials": {
         "postgres": {
@@ -2603,7 +2603,7 @@
         -94496,
         110512
       ],
-      "id": "da1196f4-2833-4a6d-b2e4-2cccc18b7773",
+      "id": "bd2fb4d5-0ecc-4dbd-b7cf-e3dc93b7cadc",
       "name": "Encerrar Acompanhamento (Vendido) (2)",
       "credentials": {
         "postgres": {
@@ -2626,7 +2626,7 @@
         -94768,
         112592
       ],
-      "id": "527e54ba-ee14-46cb-89b2-08b2e79ab814",
+      "id": "b862c259-7d9e-4362-9336-649ca6b7fde7",
       "name": "Gravar Histórico Vendedora",
       "credentials": {
         "postgres": {
@@ -2650,7 +2650,7 @@
         -94768,
         112416
       ],
-      "id": "7a0b1a5a-1371-4b0e-abc4-237afe85e44a",
+      "id": "a5db97d5-1086-4f44-8cf9-b7ecd07e0ae1",
       "name": "Gravar Histórico Cliente (Travado)",
       "credentials": {
         "postgres": {
@@ -2674,7 +2674,7 @@
         -94560,
         112768
       ],
-      "id": "2ba557de-d64e-48f1-9cb1-b48b84268c7d",
+      "id": "d1a36d6e-1498-45ab-a907-d40d0317567c",
       "name": "Gravar Histórico Cliente (Guarda)",
       "credentials": {
         "postgres": {
@@ -2694,7 +2694,7 @@
         -93872,
         109552
       ],
-      "id": "41ed65cd-63ac-4a87-a372-7b344195fcda",
+      "id": "0270baa7-a524-449a-9e5f-9a7102d2933b",
       "name": "Preparar Guarda"
     },
     {
@@ -2707,7 +2707,7 @@
         -93680,
         109552
       ],
-      "id": "7a2ffad6-67f7-44b5-bf1c-d09045478c01",
+      "id": "9510d7e6-1ad9-4ded-bb27-0d3b85e7016f",
       "name": "Guarda de Saída"
     },
     {
@@ -2741,7 +2741,7 @@
         -93472,
         109552
       ],
-      "id": "6b12afa8-05ad-44c5-ace8-32ab05d8d775",
+      "id": "883dbff4-611d-4fb5-9c89-2ca7914830f6",
       "name": "Precisa Escalar?"
     },
     {
@@ -2754,7 +2754,7 @@
         -93232,
         109392
       ],
-      "id": "5a9d842b-7650-4d42-a32f-642edbae4db5",
+      "id": "c1e7f8fb-18b8-4edd-85bb-c36a27311349",
       "name": "Montar Aviso Vendedor"
     },
     {
@@ -2791,7 +2791,7 @@
         -93024,
         109392
       ],
-      "id": "c91c4fd3-a7b5-48dd-987b-4208d01082a3",
+      "id": "b2664911-2e75-4bb5-aa0e-b01855930090",
       "name": "Enviar Grupo Vendedores",
       "retryOnFail": true,
       "waitBetweenTries": 2000
@@ -2808,7 +2808,7 @@
         -92832,
         109392
       ],
-      "id": "635faa27-0290-40e0-8eba-5be2069829c1",
+      "id": "090ba2eb-6152-41f3-a13b-3c41c6dfd799",
       "name": "Ligar Acompanhamento (Escalamento)",
       "credentials": {
         "postgres": {
@@ -2830,7 +2830,7 @@
         -97424,
         110288
       ],
-      "id": "12c1d7cc-f63e-42eb-8d1e-a7c45cecaf1a",
+      "id": "b96c22d0-ce84-4808-a4dc-eae348bac336",
       "name": "Idempotência (Registrar MsgId)",
       "alwaysOutputData": true,
       "credentials": {
@@ -2872,7 +2872,7 @@
         -97232,
         110288
       ],
-      "id": "5b82126d-2cf6-4202-8e47-b472390214b7",
+      "id": "4968366c-b79d-498a-9e72-93a690d27ef9",
       "name": "Mensagem Nova?"
     },
     {
@@ -2883,7 +2883,7 @@
         -97024,
         110448
       ],
-      "id": "b3a297dc-9923-46fd-83ad-d454df1603ed",
+      "id": "e9f281d4-3db6-4485-a52b-ef52cc1de982",
       "name": "Ignorar - Msg Duplicada"
     },
     {
@@ -2916,7 +2916,7 @@
         -97024,
         110272
       ],
-      "id": "d46e7299-040b-4c63-b523-083ccf06a5ce",
+      "id": "6e6c8d87-f159-4104-888e-b32fc3a653f0",
       "name": "Mensagem Recente?"
     },
     {
@@ -2927,7 +2927,7 @@
         -96832,
         110448
       ],
-      "id": "f51c41b1-cb82-4578-b59d-6f4acad673bf",
+      "id": "88bf075d-3efc-45c8-a6b4-15d664b40c99",
       "name": "Ignorar - Msg Antiga"
     },
     {
@@ -2942,7 +2942,7 @@
         -96512,
         110288
       ],
-      "id": "86e60b38-f749-405b-b2db-94cac953ebd3",
+      "id": "0b119915-1c36-45a6-949f-f92d7e6977f1",
       "name": "Vendedora Já Respondeu?",
       "alwaysOutputData": true,
       "credentials": {
@@ -2984,7 +2984,7 @@
         -96304,
         110288
       ],
-      "id": "94393485-e34b-4178-a38c-55445386e4f2",
+      "id": "b47fbab6-19e4-4583-96ed-67c5d79f2f08",
       "name": "Pergunta Já Atendida?"
     },
     {
@@ -2995,7 +2995,7 @@
         -96128,
         110464
       ],
-      "id": "ca630abd-3388-40ca-8a91-87ae2aa4550c",
+      "id": "2c3eecff-ea53-4be9-964a-bfd76ac75f96",
       "name": "Ignorar - Humano Já Respondeu"
     },
     {
@@ -3010,7 +3010,7 @@
         -94112,
         109392
       ],
-      "id": "20068e01-7a68-49f7-8584-e933233591cf",
+      "id": "9c1f9354-4e2b-470c-a9bd-132177f60ac6",
       "name": "Buscar Últimas 3 do Cliente",
       "alwaysOutputData": true,
       "credentials": {
@@ -3031,7 +3031,7 @@
         -96816,
         110272
       ],
-      "id": "cdba6a07-dfc9-4b1c-863d-2d15f99d7c8b",
+      "id": "f1aa3995-c80f-42ae-ab8a-419f075f5f74",
       "name": "Restaurar Dados (Entrada)"
     },
     {
@@ -3044,7 +3044,7 @@
         -96048,
         110304
       ],
-      "id": "0af77310-edae-45c1-bd7b-87473191c0c8",
+      "id": "87775a4e-7b2e-48c7-a49e-983f6877d864",
       "name": "Restaurar Dados (Cliente)"
     },
     {
@@ -3073,7 +3073,7 @@
         -92832,
         109232
       ],
-      "id": "cb44dbf8-7086-457b-aad3-e88c875e7276",
+      "id": "7fd7a077-73a8-4169-9ea6-2dbbc341e2c9",
       "name": "Config Vendedores Esc"
     },
     {
@@ -3110,7 +3110,7 @@
         -92272,
         109216
       ],
-      "id": "897f20ce-219e-490f-b182-c0649f00e91e",
+      "id": "5d3c8553-d168-40d3-9b6e-9ad69e131691",
       "name": "Aviso Vendedor 1 (Privado)",
       "onError": "continueRegularOutput"
     },
@@ -3148,7 +3148,7 @@
         -92272,
         109408
       ],
-      "id": "3cf68f03-37fd-4479-98fb-b2f4b16bc02e",
+      "id": "9dcfc618-a61e-4f37-937e-6644982262b9",
       "name": "Aviso Vendedor 2 (Privado)",
       "onError": "continueRegularOutput"
     },
@@ -3190,7 +3190,7 @@
         -87536,
         111760
       ],
-      "id": "39a81d8a-af1a-4558-b47b-a9067ddf0654",
+      "id": "967bc073-8c6a-4dc5-80a9-37a31fc35c7b",
       "name": "Resposta tem link?"
     },
     {
@@ -3227,7 +3227,7 @@
         -87376,
         111536
       ],
-      "id": "1d130f55-4b6c-41d9-b810-f872489dda60",
+      "id": "915f0c1b-62d5-40d9-85a2-2bc4d8411df6",
       "name": "Enviar Link (Áudio)",
       "onError": "continueRegularOutput"
     },
@@ -3243,7 +3243,7 @@
         -91648,
         111936
       ],
-      "id": "60b44dc8-aa3e-4aaf-8dd9-abb43ac63114",
+      "id": "49f3f413-8308-4603-bcab-bbefe5158333",
       "name": "Liberar Debounce",
       "credentials": {
         "postgres": {
@@ -3283,7 +3283,7 @@
         -93136,
         109584
       ],
-      "id": "229b2e0a-e241-42ef-a3a5-79dc544e5ce4",
+      "id": "3b3d02d4-9236-480f-93ff-bb48d6a9b98f",
       "name": "É Suporte?"
     },
     {
@@ -3320,7 +3320,7 @@
         -92928,
         109584
       ],
-      "id": "8d755378-5d29-4ce0-a381-a3cf16e73991",
+      "id": "645126f4-542d-447b-8ff4-4c970a9edf30",
       "name": "Alerta Suporte (Privado)"
     },
     {
@@ -3353,7 +3353,7 @@
         -93136,
         109792
       ],
-      "id": "69ff51ad-c72f-4a25-ad33-eb28d2b225f9",
+      "id": "450d728d-6c77-4d2e-ac9e-1d5e8aa13870",
       "name": "É Técnico?"
     },
     {
@@ -3390,7 +3390,7 @@
         -92928,
         109792
       ],
-      "id": "badafa9c-2736-421f-8e56-85e5ba8262d7",
+      "id": "b2cb95c1-2650-4af1-8401-5d6a9612aa69",
       "name": "Alerta Técnico (Privado)"
     },
     {
@@ -3403,7 +3403,7 @@
         -88944,
         111872
       ],
-      "id": "f9a28b15-785e-440d-aa7c-b2433d53ed7a",
+      "id": "cad74ea3-ad46-45ba-9df9-e242255d79c5",
       "name": "Marca Panfleto"
     },
     {
@@ -3437,7 +3437,7 @@
         -88784,
         111872
       ],
-      "id": "370ea055-5117-4ba6-ab2c-f5362b893dec",
+      "id": "6e1f6e73-c742-4411-bfa0-35d6bd486112",
       "name": "Enviar Panfleto?"
     },
     {
@@ -3478,7 +3478,7 @@
         -88784,
         112080
       ],
-      "id": "b859f0ee-279a-4353-8975-a4698511a0ef",
+      "id": "02c00962-880b-4386-81e6-b72a1e9e763a",
       "name": "Enviar Panfleto (Imagem)"
     },
     {
@@ -3491,7 +3491,7 @@
         -88624,
         112080
       ],
-      "id": "8abf730a-002e-46f4-90f6-b49886c677c5",
+      "id": "a9db53a2-9e5a-4a09-a92f-0dbf371d1466",
       "name": "Restaura Texto (Panfleto)"
     },
     {
@@ -3504,7 +3504,7 @@
         -86128,
         111488
       ],
-      "id": "d930e6bf-d924-45c7-8b26-d438b4ff162e",
+      "id": "8c93f44d-c5ad-405f-b592-dcf5f1659ab2",
       "name": "Escala Áudio (Code)"
     },
     {
@@ -3538,7 +3538,7 @@
         -85904,
         111488
       ],
-      "id": "f85a12d1-08cb-4a90-a1be-265af91a5668",
+      "id": "277a089a-56e5-4b7e-b3fa-767a8bbcaa81",
       "name": "Precisa Escalar Áudio?"
     },
     {
@@ -3575,7 +3575,7 @@
         -85680,
         111424
       ],
-      "id": "81bb17aa-7254-40fe-a198-95e6dc3c9b24",
+      "id": "405b90cf-4cee-4e9f-b7c9-e52ad002012d",
       "name": "Enviar Aviso Áudio"
     },
     {
@@ -3616,7 +3616,7 @@
         -88128,
         111200
       ],
-      "id": "18f135f9-8061-4faf-b311-9b9403148859",
+      "id": "4b85ee41-23ac-4aa4-88b0-8ecf7df5d47a",
       "name": "Enviar Abertura Panfleto"
     },
     {
@@ -3653,7 +3653,7 @@
         -93040,
         109152
       ],
-      "id": "6830205f-97ad-4dfe-af91-30d69f7b574a",
+      "id": "df7adae4-05be-45a1-b0af-dfd8db26125b",
       "name": "Enviar Grupo Acompanhamento",
       "retryOnFail": true,
       "waitBetweenTries": 2000
@@ -3692,7 +3692,7 @@
         -85680,
         111632
       ],
-      "id": "a284b555-96ba-43cb-87c5-8a74cfd82734",
+      "id": "787979a5-3da8-4157-aa87-80085a002b34",
       "name": "Enviar Aviso Áudio (Acompanhamento)",
       "onError": "continueRegularOutput"
     }
@@ -5035,11 +5035,6 @@
         [
           {
             "node": "Enviar Link (Áudio)",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Deletar Debounce Processing",
             "type": "main",
             "index": 0
           }
